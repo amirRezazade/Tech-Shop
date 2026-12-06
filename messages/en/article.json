@@ -5,6 +5,41 @@
     "bodyLabel": "Article content",
     "errorTitle": "Article is unavailable",
     "errorHint": "Something went wrong while loading this article. Please try again in a moment.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "card": {
+      "readingTime": "{minutes, number} min read",
+      "kind": {
+        "article": "Article",
+        "buying_guide": "Buying guide"
+      }
+    },
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "articleCount": "{count, number} articles",
+    "list": {
+      "searchLabel": "Search articles",
+      "searchPlaceholder": "Search articles…",
+      "searchSubmit": "Search",
+      "categoriesTitle": "Categories",
+      "noCategories": "No article categories have been added yet.",
+      "clearFilters": "Clear filters",
+      "chipsPrev": "Previous categories",
+      "chipsNext": "Next categories",
+      "resultRange": "Showing {from, number}–{to, number} of {total, number} articles",
+      "resultZero": "No articles match these filters",
+      "sortLabel": "Sort by",
+      "sortNewest": "Newest",
+      "sortOldest": "Oldest",
+      "sortTitle": "Title",
+      "pagination": "Article pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}",
+      "noResultsTitle": "No articles found",
+      "noResultsHint": "No articles match this search or category selection. Try changing the filters.",
+      "errorTitle": "Something went wrong",
+      "errorHint": "Loading the articles failed. Please try again in a moment.",
+      "retry": "Try again"
+    }
   }
 }

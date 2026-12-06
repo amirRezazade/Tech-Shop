@@ -96,16 +96,14 @@
     "brands": {
       "title": "برندهای برتر",
       "subtitle": "محصولات برندهای مورد اعتمادتان را کشف کنید.",
-      "viewAll": "مشاهده همه برندها",
       "carouselLabel": "برندهای منتخب",
       "slideLabel": "برند {index, number} از {total, number}",
-      "keyboardHint": "برای جابه\u200cجایی میان برندها از کلیدهای جهت\u200cدار چپ و راست استفاده کنید."
+      "keyboardHint": "برای جابه‌جایی میان برندها از کلیدهای جهت‌دار چپ و راست استفاده کنید."
     },
     "articles": {
       "title": "مقاله‌ها",
       "subtitle": "راهنماها و نکات از تیم نکسورا.",
       "viewAll": "مشاهده همه مقاله‌ها",
-      "readMore": "بیشتر بخوانید",
       "articleLabel": "مقاله {index, number} از {total, number}",
       "carouselLabel": "اسلایدر مقالهها",
       "slideLabel": "مقاله {index, number} از {total, number}",

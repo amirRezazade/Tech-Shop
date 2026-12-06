@@ -37,11 +37,12 @@ export function ArticlesRail({ articles, dir, locale }: { articles: HomeArticle[
             <ArticleCard
               slug={article.slug}
               title={article.title}
+              excerpt={article.excerpt}
+              kind={article.kind}
               coverUrl={article.coverImageUrl}
-              authorName={article.authorName}
               publishedAt={article.publishedAt}
+              readingMinutes={article.readingMinutes}
               locale={locale}
-              readMoreLabel={t("readMore")}
               imageSizes={CAROUSEL_IMAGE_SIZES.article}
             />
           ),

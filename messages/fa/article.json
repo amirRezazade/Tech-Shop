@@ -5,6 +5,41 @@
     "bodyLabel": "متن مقاله",
     "errorTitle": "مقاله در دسترس نیست",
     "errorHint": "دریافت این مقاله با خطا مواجه شد. لطفاً کمی بعد دوباره تلاش کنید.",
-    "retry": "تلاش دوباره"
+    "retry": "تلاش دوباره",
+    "card": {
+      "readingTime": "{minutes, number} دقیقه مطالعه",
+      "kind": {
+        "article": "مقاله",
+        "buying_guide": "راهنمای خرید"
+      }
+    },
+    "breadcrumb": "مسیر صفحه",
+    "home": "خانه",
+    "articleCount": "{count, number} مقاله",
+    "list": {
+      "searchLabel": "جستجو در مقاله‌ها",
+      "searchPlaceholder": "جستجو در مقاله‌ها…",
+      "searchSubmit": "جستجو",
+      "categoriesTitle": "دسته‌بندی‌ها",
+      "noCategories": "هنوز دسته‌بندی برای مقاله‌ها ثبت نشده است.",
+      "clearFilters": "پاک کردن فیلترها",
+      "chipsPrev": "دسته‌های قبلی",
+      "chipsNext": "دسته‌های بعدی",
+      "resultRange": "نمایش {from, number} تا {to, number} از {total, number} مقاله",
+      "resultZero": "هیچ مقاله‌ای مطابق این فیلترها نیست",
+      "sortLabel": "مرتب‌سازی",
+      "sortNewest": "جدیدترین",
+      "sortOldest": "قدیمی‌ترین",
+      "sortTitle": "عنوان",
+      "pagination": "صفحه‌بندی مقاله‌ها",
+      "previous": "قبلی",
+      "next": "بعدی",
+      "pageOf": "صفحه {page} از {total}",
+      "noResultsTitle": "مقاله‌ای پیدا نشد",
+      "noResultsHint": "با این جستجو یا دسته‌بندی انتخابی مقاله‌ای وجود ندارد. فیلترها را تغییر دهید.",
+      "errorTitle": "مشکلی پیش آمد",
+      "errorHint": "بارگذاری مقاله‌ها با خطا مواجه شد. لطفاً کمی بعد دوباره تلاش کنید.",
+      "retry": "تلاش دوباره"
+    }
   }
 }

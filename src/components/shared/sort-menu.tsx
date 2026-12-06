@@ -6,25 +6,29 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useFilterUi } from "@/components/shared/filter-ui";
 import { cn } from "@/lib/utils";
-import { CATEGORY_SORTS, type CategorySort } from "@/lib/category-page/params";
 
-const SORT_LABEL_KEYS: Record<CategorySort, string> = {
-  newest: "sortNewest",
-  price_asc: "sortPriceAsc",
-  price_desc: "sortPriceDesc",
-  bestsellers: "sortBestsellers",
-  rating: "sortRating",
-};
+export interface SortOption {
+  value: string;
+  /** کلید ترجمه در namespace داده‌شده */
+  labelKey: string;
+}
+
+export interface SortMenuProps {
+  value: string;
+  options: SortOption[];
+  /** لینک هر گزینه با وضعیت فعلی؛ از سرور ساخته می‌شود (تابع به کلاینت نمی‌رسد) */
+  hrefs: Record<string, string>;
+  /** namespace ترجمه‌ها (sortLabel و برچسب گزینه‌ها) */
+  namespace: string;
+}
 
 /**
- * دراپ‌داون ترتیب نمایش محصولات فهرست.
- * گزینه‌ها همان چیزهایی‌اند که RPC می‌پذیرد؛ تغییر مقدار فقط URL را عوض می‌کند
- * (صفحه هم به ۱ برمی‌گردد). لینک‌ها به‌صورت داده از بیرون می‌آیند تا این
- * کامپوننت بین صفحهٔ دسته و برند مشترک بماند (تابع به Client Component نمی‌رسد).
- * ناوبری داخل transition مشترک است تا محصولات کم‌رنگ شوند و صفحه نپرد.
+ * دراپ‌داون ترتیب نمایش مشترک فهرست‌ها (دسته، برند، مقاله).
+ * تغییر مقدار فقط URL را عوض می‌کند و ناوبری داخل transition مشترک است تا
+ * لیست کم‌رنگ شود و صفحه نپرد. منو با کیبورد کامل کار می‌کند.
  */
-export function CategorySortSelect({ params, sortHrefs }: { params: { sort: CategorySort }; sortHrefs: Record<CategorySort, string> }) {
-  const t = useTranslations("category.detail");
+export function SortMenu({ value, options, hrefs, namespace }: SortMenuProps) {
+  const t = useTranslations(namespace);
   const router = useRouter();
   const { isPending, runTransition } = useFilterUi();
 
@@ -35,8 +39,9 @@ export function CategorySortSelect({ params, sortHrefs }: { params: { sort: Cate
   const menuId = useId();
 
   const menuVisible = open && !isPending;
+  const activeOption = options.find((option) => option.value === value) ?? options[0];
 
-  // کلیک بیرون یا Escape منو را می‌بندد (منو با فوکوس داخل خودش هم بسته می‌شود).
+  // کلیک بیرون یا Escape منو را می‌بندد.
   useEffect(() => {
     if (!open) return;
 
@@ -60,14 +65,14 @@ export function CategorySortSelect({ params, sortHrefs }: { params: { sort: Cate
   // هنگام باز شدن، گزینهٔ فعلی فوکوس می‌گیرد تا با کیبورد ادامه‌پذیر باشد.
   useEffect(() => {
     if (!open) return;
-    const selected = Math.max(0, CATEGORY_SORTS.indexOf(params.sort));
+    const selected = Math.max(0, options.findIndex((option) => option.value === value));
     optionRefs.current[selected]?.focus({ preventScroll: true });
-  }, [open, params.sort]);
+  }, [open, options, value]);
 
-  const select = (sort: CategorySort) => {
+  const select = (next: string) => {
     setOpen(false);
-    if (sort === params.sort) return;
-    runTransition(() => router.replace(sortHrefs[sort], { scroll: false }));
+    if (next === value) return;
+    runTransition(() => router.replace(hrefs[next], { scroll: false }));
   };
 
   const focusOption = (index: number) => {
@@ -119,7 +124,7 @@ export function CategorySortSelect({ params, sortHrefs }: { params: { sort: Cate
         aria-haspopup="menu"
         aria-expanded={menuVisible}
         aria-controls={menuVisible ? menuId : undefined}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => setOpen((current) => !current)}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
@@ -128,18 +133,24 @@ export function CategorySortSelect({ params, sortHrefs }: { params: { sort: Cate
         }}
         className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-sm text-text-secondary transition-colors hover:border-border-strong focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <span className="shrink-0 hidden xs:inline-block">{t("sortLabel")}</span>
-        <span className="font-semibold text-foreground">{t(SORT_LABEL_KEYS[params.sort])}</span>
+        <span className="hidden shrink-0 xs:inline-block">{t("sortLabel")}</span>
+        <span className="font-semibold text-foreground">{activeOption ? t(activeOption.labelKey) : null}</span>
         <CaretDown className={cn("size-4 shrink-0 text-text-muted transition-transform", menuVisible && "rotate-180")} aria-hidden />
       </button>
 
       {menuVisible && (
-        <div id={menuId} role="menu" aria-label={t("sortLabel")} onKeyDown={onMenuKeyDown} className="absolute end-0 top-full z-30 mt-2 w-max min-w-full max-w-[min(20rem,85vw)] rounded-xl border border-border bg-surface p-1 shadow-lg">
-          {CATEGORY_SORTS.map((key, index) => {
-            const active = key === params.sort;
+        <div
+          id={menuId}
+          role="menu"
+          aria-label={t("sortLabel")}
+          onKeyDown={onMenuKeyDown}
+          className="absolute end-0 top-full z-30 mt-2 w-max min-w-full max-w-[min(20rem,85vw)] rounded-xl border border-border bg-surface p-1 shadow-lg"
+        >
+          {options.map((option, index) => {
+            const active = option.value === value;
             return (
               <button
-                key={key}
+                key={option.value}
                 ref={(node) => {
                   optionRefs.current[index] = node;
                 }}
@@ -147,10 +158,13 @@ export function CategorySortSelect({ params, sortHrefs }: { params: { sort: Cate
                 role="menuitemradio"
                 aria-checked={active}
                 tabIndex={-1}
-                onClick={() => select(key)}
-                className={cn("flex w-full items-center justify-between gap-4 rounded-lg px-3 py-2 text-start text-sm transition-colors hover:bg-surface-secondary focus-visible:bg-surface-secondary focus-visible:outline-none", active ? "font-semibold text-primary-text" : "text-foreground")}
+                onClick={() => select(option.value)}
+                className={cn(
+                  "flex w-full items-center justify-between gap-4 rounded-lg px-3 py-2 text-start text-sm transition-colors hover:bg-surface-secondary focus-visible:bg-surface-secondary focus-visible:outline-none",
+                  active ? "font-semibold text-primary-text" : "text-foreground",
+                )}
               >
-                <span className="whitespace-nowrap">{t(SORT_LABEL_KEYS[key])}</span>
+                <span className="whitespace-nowrap">{t(option.labelKey)}</span>
                 {active && <Check className="size-4 shrink-0" aria-hidden />}
               </button>
             );

@@ -1,10 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { FilterTrigger } from "@/components/shared/filter-ui";
+import { SortMenu } from "@/components/shared/sort-menu";
+import { CATEGORY_SORT_OPTIONS } from "./category-sort-options";
 import { CATEGORY_SORTS, activeFilterCount, buildCategoryHref, clearCategoryFilters, withBrand, withPrice, withSpec, withStock, withSort, type CategoryListingParams, type CategorySort } from "@/lib/category-page/params";
 import { formatNumber, formatPrice } from "@/lib/money";
 import { CategoryActiveFilters, type ActiveFilterChip } from "./category-active-filters";
 import type { CategoryFilterData } from "./category-filters";
-import { CategorySortSelect } from "./category-sort-select";
 
 /**
  * ردیف بالای محصولات: تعداد نتیجه، دکمهٔ فیلتر موبایل، ترتیب نمایش و چیپهای
@@ -68,7 +69,7 @@ export async function CategoryToolbar({ slug, params, data, total }: { slug: str
         </p>
         <div className="grow xs:grow-0 flex flex-wrap items-center justify-between gap-2">
           <FilterTrigger count={activeFilterCount(filters)} label={t("filters")} panelId="category-filters-panel" />
-          <CategorySortSelect params={params} sortHrefs={sortHrefs} />
+          <SortMenu value={params.sort} options={CATEGORY_SORT_OPTIONS} hrefs={sortHrefs} namespace="category.detail" />
         </div>
       </div>
 

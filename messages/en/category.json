@@ -27,7 +27,7 @@
       "productCount": "{count, plural, one {# product} other {# products}}"
     },
     "loading": {
-      "title": "Loading categories\u2026"
+      "title": "Loading categories…"
     },
     "subcategoriesTitle": "Subcategories",
     "productsPlaceholderTitle": "Products for this category are coming soon",
@@ -92,8 +92,7 @@
         "productHint": "Use the left and right arrow keys to browse products.",
         "brandHint": "Use the left and right arrow keys to browse brands.",
         "articleHint": "Use the left and right arrow keys to browse articles."
-      },
-      "readMore": "Read more"
+      }
     }
   }
 }

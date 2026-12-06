@@ -50,13 +50,13 @@
       "priceFromPlus": "{min}+",
       "priceRange": "{min} تا {max}",
       "resultCount": "{count, number} محصول",
-      "sortLabel": "مرتب\u200cسازی:",
+      "sortLabel": "مرتب‌سازی:",
       "sortNewest": "جدیدترین",
       "sortPriceAsc": "قیمت: کم به زیاد",
       "sortPriceDesc": "قیمت: زیاد به کم",
-      "sortBestsellers": "پرفروش\u200cترینها",
+      "sortBestsellers": "پرفروش‌ترینها",
       "sortRating": "بالاترین امتیاز",
-      "activeFilters": "فیلترهای اعمال\u200cشده:",
+      "activeFilters": "فیلترهای اعمال‌شده:",
       "removeFilter": "حذف فیلتر",
       "clearAll": "پاک کردن همه",
       "specFilter": "{name}: {value}",
@@ -66,7 +66,7 @@
       "next": "بعدی",
       "pageOf": "صفحه {page, number} از {total, number}",
       "noResultsTitle": "محصولی یافت نشد",
-      "noResultsHint": "هیچ محصولی با فیلترهای انتخاب\u200cشده مطابقت ندارد. برخی فیلترها را حذف کنید.",
+      "noResultsHint": "هیچ محصولی با فیلترهای انتخاب‌شده مطابقت ندارد. برخی فیلترها را حذف کنید.",
       "clearFilters": "پاک کردن فیلترها"
     },
     "root": {
@@ -92,8 +92,7 @@
         "productHint": "برای جابه‌جایی میان محصولات از کلیدهای جهت‌دار چپ و راست استفاده کنید.",
         "brandHint": "برای جابه‌جایی میان برندها از کلیدهای جهت‌دار چپ و راست استفاده کنید.",
         "articleHint": "برای جابه‌جایی میان مقاله‌ها از کلیدهای جهت‌دار چپ و راست استفاده کنید."
-      },
-      "readMore": "بیشتر بخوانید"
+      }
     }
   }
 }

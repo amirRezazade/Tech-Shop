@@ -33,7 +33,7 @@ export async function BrandDetailHero({ brand, total, dir }: { brand: BrandHero;
     <PageHero
       dir={dir}
       titleId="brand-detail-hero-title"
-      imageSrc="/heroImages/category-hero.png"
+      imageSrc="/heroImages/brands-hero.png"
       title={brand.name}
       subtitle={brand.description ?? undefined}
       breadcrumb={
@@ -43,7 +43,6 @@ export async function BrandDetailHero({ brand, total, dir }: { brand: BrandHero;
           size="xs"
           items={[
             { label: t("home"), href: "/", icon: <HomeGlyph />, iconOnly: true },
-            { label: t("brands"), href: "/brands" },
             { label: brand.name },
           ]}
         />

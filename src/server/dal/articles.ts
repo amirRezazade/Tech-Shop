@@ -33,6 +33,7 @@ const translationSchema = z.object({
 const articleRowSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
+  kind: z.string().nullish(),
   cover_image_path: z.string().nullish(),
   author_name: z.string().nullish(),
   published_at: z.string().nullish(),
@@ -41,20 +42,32 @@ const articleRowSchema = z.object({
 
 type ArticleRow = z.infer<typeof articleRowSchema>;
 
-const ARTICLE_COLUMNS = "id,slug,cover_image_path,author_name,published_at,article_translations(locale,title)";
+const ARTICLE_COLUMNS = "id,slug,kind,cover_image_path,author_name,published_at,article_translations(locale,title,excerpt,body)";
 const ARTICLE_DETAIL_COLUMNS = "id,slug,cover_image_path,author_name,published_at,article_translations(locale,title,excerpt,body)";
 
 /** اسلاگ فقط از حروف/اعداد لاتین و خط تیره تشکیل میشود (ورودی مسیر کاربر) */
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
-/** قرارداد UI: فقط همان چیزی که کارت مقاله نیاز دارد (عکس، عنوان، تاریخ، نویسنده) */
+/** میانگین سرعت مطالعه برای تخمین زمان خواندن */
+const READING_WORDS_PER_MINUTE = 200;
+
+/** تخمین زمان مطالعه از متن مقاله؛ دست‌کم یک دقیقه. */
+export function estimateReadingMinutes(body: string): number {
+  const words = body.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / READING_WORDS_PER_MINUTE));
+}
+
+/** قرارداد UI: همان چیزی که کارت مقاله نیاز دارد */
 export interface HomeArticle {
   id: string;
   slug: string;
   title: string;
+  excerpt: string;
+  kind: string | null;
   coverImageUrl: string;
   authorName: string;
   publishedAt: string;
+  readingMinutes: number;
 }
 
 export interface HomeArticlesResult {
@@ -144,14 +157,18 @@ async function loadHomeArticles(locale: string): Promise<HomeArticle[]> {
     const coverImageUrl = buildArticleCoverUrl(env.NEXT_PUBLIC_SUPABASE_URL, row.cover_image_path);
     if (!coverImageUrl) return [];
 
+    const translation = pickTranslation(row, locale);
     return [
       {
         id: row.id,
         slug: row.slug,
-        title: pickTranslation(row, locale).title,
+        title: translation.title,
+        excerpt: translation.excerpt,
+        kind: row.kind ?? null,
         coverImageUrl,
         authorName: row.author_name?.trim() ?? "",
         publishedAt: row.published_at ?? "",
+        readingMinutes: estimateReadingMinutes(translation.body),
       },
     ];
   });
@@ -163,6 +180,55 @@ export async function getHomeArticles(locale: string): Promise<HomeArticlesResul
     return { articles: await loadHomeArticles(locale), status: "ok" };
   } catch {
     return { articles: [], status: "error" };
+  }
+}
+
+const readingRowSchema = z.object({
+  slug: z.string().min(1),
+  article_translations: z.array(translationSchema).nullish(),
+});
+
+/**
+ * زمان مطالعه برای کارت‌های مقاله‌ای که از RPC می‌آیند (مثل صفحهٔ سر‌دسته) و
+ * بدنهٔ متن را همراه ندارند؛ یک کوئری برای همهٔ اسلاگ‌ها. خطا → نقشهٔ خالی تا
+ * کارت بدون زمان مطالعه رندر شود.
+ */
+async function loadArticleReadingMinutes(slugs: string[], locale: string): Promise<Record<string, number>> {
+  "use cache";
+  cacheTag("articles", ...slugs.map((slug) => `article:${slug}`));
+  cacheLife("storefront");
+
+  const valid = slugs.filter((slug) => slugSchema.safeParse(slug).success);
+  if (valid.length === 0) return {};
+
+  const url = new URL("/rest/v1/articles", env.NEXT_PUBLIC_SUPABASE_URL);
+  url.searchParams.set("select", "slug,article_translations(locale,body)");
+  url.searchParams.set("slug", `in.(${valid.map((slug) => `"${slug}"`).join(",")})`);
+
+  const res = await fetch(url, {
+    headers: {
+      apikey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
+    },
+  });
+  if (!res.ok) throw new Error(`Supabase responded ${res.status}`);
+
+  const rows = z.array(readingRowSchema).parse(await res.json());
+  const ordered = [locale, ...FALLBACK_LOCALES];
+
+  return Object.fromEntries(
+    rows.map((row) => {
+      const body = ordered.map((candidate) => row.article_translations?.find((item) => item.locale === candidate)?.body?.trim()).find(Boolean) ?? "";
+      return [row.slug, estimateReadingMinutes(body)];
+    }),
+  );
+}
+
+export async function getArticleReadingMinutes(slugs: string[], locale: string): Promise<Record<string, number>> {
+  try {
+    return await loadArticleReadingMinutes(slugs, locale);
+  } catch {
+    return {};
   }
 }
 

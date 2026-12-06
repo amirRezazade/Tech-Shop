@@ -25,7 +25,7 @@ export function BrandsSlider({ brands, dir }: { brands: BrandSlide[]; dir: "rtl"
 
   return (
     <div dir={dir} className="min-w-0">
-      <SectionHeader title={t("title")} subtitle={t("subtitle")} viewAll={{ href: "/brands", label: t("viewAll") }} />
+      <SectionHeader title={t("title")} subtitle={t("subtitle")} />
       <Carousel
         dir={dir}
         label={t("carouselLabel")}

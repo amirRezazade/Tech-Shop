@@ -1,7 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { FilterTrigger } from "@/components/shared/filter-ui";
+import { SortMenu } from "@/components/shared/sort-menu";
 import { CategoryActiveFilters, type ActiveFilterChip } from "@/components/category/category-active-filters";
-import { CategorySortSelect } from "@/components/category/category-sort-select";
+import { CATEGORY_SORT_OPTIONS } from "@/components/category/category-sort-options";
 import { CATEGORY_SORTS, type CategorySort } from "@/lib/category-page/params";
 import { activeBrandFilterCount, buildBrandHref, clearBrandFilters, withCategory, withPrice, withSort, withStock, type BrandListingParams } from "@/lib/brand-page/params";
 import { formatPrice } from "@/lib/money";
@@ -56,7 +57,7 @@ export async function BrandToolbar({ slug, params, data, total }: { slug: string
         </p>
         <div className="grow xs:grow-0 flex flex-wrap items-center justify-between gap-2">
           <FilterTrigger count={activeBrandFilterCount(filters)} label={t("filters")} panelId="brand-filters-panel" />
-          <CategorySortSelect params={params} sortHrefs={sortHrefs} />
+          <SortMenu value={params.sort} options={CATEGORY_SORT_OPTIONS} hrefs={sortHrefs} namespace="category.detail" />
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { buildArticleCoverUrl } from "@/lib/articles/paths";
+import { getArticleReadingMinutes } from "@/server/dal/articles";
 import { buildBrandLogoUrl } from "@/lib/brands/paths";
 import { env } from "@/lib/env";
 import { buildCategoryPageImageUrl, type CategoryProductCardData, type RootArticle, type RootBrand, type RootSubcategory } from "@/server/dal/category-page";
@@ -34,6 +35,9 @@ export async function RootCategorySections({ subcategories, bestsellers, newest,
     if (!coverUrl) return [];
     return [{ ...article, coverUrl }];
   });
+
+  // RPC بدنهٔ مقاله را نمی‌فرستد؛ زمان مطالعه با یک کوئری جدا برای همین اسلاگ‌ها می‌آید.
+  const readingMinutes = await getArticleReadingMinutes(articleCards.map((article) => article.slug), locale);
 
   return (
     <div dir={dir} className="mx-auto flex max-w-[90rem] flex-col gap-10 px-3 py-8 xs:px-4 sm:gap-12 sm:px-6 sm:py-10">
@@ -131,7 +135,7 @@ export async function RootCategorySections({ subcategories, bestsellers, newest,
                 index: index + 1,
                 total: articleCards.length,
               }),
-              content: <ArticleCard slug={article.slug} title={article.title} coverUrl={article.coverUrl} publishedAt={article.published_at} locale={locale} readMoreLabel={t("readMore")} imageSizes={CAROUSEL_IMAGE_SIZES.article} />,
+              content: <ArticleCard slug={article.slug} title={article.title} excerpt={article.excerpt} kind={article.kind} coverUrl={article.coverUrl} publishedAt={article.published_at} readingMinutes={readingMinutes[article.slug]} locale={locale} imageSizes={CAROUSEL_IMAGE_SIZES.article} />,
             }))}
           />
         </section>

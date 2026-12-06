@@ -5,7 +5,7 @@ import { routing } from "@/i18n/routing";
 /** sitemap اولیه — URLهای داینامیک (محصول/دسته) در فاز ۴ به آن اضافه می‌شود */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = env.NEXT_PUBLIC_SITE_URL;
-  const paths = ["", "/shop", "/deals", "/brands", "/compare", "/about", "/contact", "/help"];
+  const paths = ["", "/shop", "/deals", "/compare", "/about", "/contact", "/help"];
 
   return paths.flatMap((path) =>
     routing.locales.map((locale) => ({

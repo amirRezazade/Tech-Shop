@@ -8,7 +8,7 @@
 export const CAROUSEL_SLIDE_CLASS = {
   product: "shrink-0 grow-0 min-w-[190px] xs:min-w-[220px] basis-[62%] xs:basis-[38%] sm:basis-[34%] md:basis-[25%] lg:basis-[20%] xl:basis-[17%] p-1",
   brand: "shrink-0 grow-0 basis-[30%] xs:basis-[22%] sm:basis-[16%] md:basis-[13%] lg:basis-[11%] xl:basis-[10%]",
-  article: "shrink-0 grow-0 min-w-[290px] lg:min-w-[370px] max-w-[420px] min-h-33 basis-[80%] xs:basis-[63%] md:basis-[42%] lg:basis-[35%] 2xl:basis-[32%] p-1",
+  article: "shrink-0 grow-0 min-w-[230px] lg:min-w-[290px] max-w-[330px] basis-[70%] xs:basis-[50%] md:basis-[32%] lg:basis-[27%] 2xl:basis-[24%] p-1",
 } as const;
 
 export const CAROUSEL_IMAGE_SIZES = {

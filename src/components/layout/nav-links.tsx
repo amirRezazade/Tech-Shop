@@ -19,7 +19,6 @@ export function NavLinks({ withSpecial = false }: { withSpecial?: boolean }) {
     { href: "/", label: t("home") },
     { href: "/shop", label: t("shop") },
     { href: "/deals", label: t("deals") },
-    { href: "/brands", label: t("brands") },
     { href: "/about", label: t("about") },
   ] as const;
 
