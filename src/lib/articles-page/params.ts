@@ -8,7 +8,7 @@ import { z } from "zod";
 
 export const ARTICLES_PAGE_SIZE = 8;
 export const ARTICLES_MAX_PAGE = 500;
-export const ARTICLE_SORTS = ["newest", "oldest", "title"] as const;
+export const ARTICLE_SORTS = ["newest", "oldest", "popular"] as const;
 export type ArticleSort = (typeof ARTICLE_SORTS)[number];
 
 export interface ArticleFilters {
@@ -81,7 +81,7 @@ export function buildArticlesHref(params: ArticlesListingParams): string {
   if (params.page > 1) query.set("page", String(params.page));
 
   const search = query.toString();
-  return search ? `/articles?${search}` : "/articles";
+  return search ? `/blog?${search}` : "/blog";
 }
 
 /** هر تغییر فیلتر یا مرتب‌سازی صفحه را به ۱ برمی‌گرداند. */

@@ -1,7 +1,9 @@
 "use client";
 
+import { useId } from "react";
 import Image from "next/image";
 import { CalendarBlank, Clock } from "@phosphor-icons/react/dist/ssr";
+
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { formatArticleDate } from "@/lib/articles/date";
@@ -9,18 +11,21 @@ import { cn } from "@/lib/utils";
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 
-/** برچسب روی تصویر؛ فقط kindهای شناخته‌شده ترجمه دارند. */
-const KIND_LABEL_KEYS: Record<string, "kind.article" | "kind.buying_guide"> = {
-  article: "kind.article",
-  buying_guide: "kind.buying_guide",
-};
+/**
+ * بریدهٔ گوشهٔ پایین تصویر (objectBoundingBox)؛ لبهٔ بریده سمت شروع متن است
+ * (RTL: راست، LTR: چپ) تا برچسب نارنجی داخل همان فضای بریده بنشیند. */
+
+const IMAGE_CLIP_RTL ="M 1 0 H 0 V 1 H 0.63 C 0.66 1, 0.65 0.9, 0.70 0.9 H 1 Z";
+const IMAGE_CLIP_LTR ="M 0 0 H 1 V 1 H 0.37 C 0.34 1, 0.35 0.9, 0.30 0.9 H 0 Z";
+
 
 export interface ArticleCardProps {
   slug: string;
   title: string;
   coverUrl: string;
   excerpt?: string | null;
-  kind?: string | null;
+  /** نام دستهٔ مرتبط مقاله؛ روی برچسب نارنجی تصویر. */
+  category?: string | null;
   publishedAt?: string | null;
   readingMinutes?: number | null;
   locale: string;
@@ -28,23 +33,44 @@ export interface ArticleCardProps {
 }
 
 /**
- * کارت مقاله — تصویر بالا با برچسب نوع، عنوان و خلاصه دوخطی و پایین کارت
+ * کارت مقاله — تصویر بالا با برچسب دسته، عنوان و خلاصه دوخطی و پایین کارت
  * تاریخ انتشار و زمان مطالعه. همان کارت در صفحهٔ اصلی و صفحهٔ سر‌دسته.
  */
-export function ArticleCard({ slug, title, coverUrl, excerpt, kind, publishedAt, readingMinutes, locale, imageSizes = "(max-width: 480px) 62vw, (max-width: 640px) 38vw, (max-width: 768px) 34vw, (max-width: 1024px) 25vw, (max-width: 1280px) 20vw, 17vw" }: ArticleCardProps) {
+export function ArticleCard({ slug, title, coverUrl, excerpt, category, publishedAt, readingMinutes, locale, imageSizes = "(max-width: 480px) 62vw, (max-width: 640px) 38vw, (max-width: 768px) 34vw, (max-width: 1024px) 25vw, (max-width: 1280px) 20vw, 17vw" }: ArticleCardProps) {
   const t = useTranslations("article.card");
-  const href = `/articles/${encodeURIComponent(slug)}`;
+  // شناسه یکتا برای clipPath؛ کارتهای متعدد در یک صفحه شناسه تکراری نمیگیرند.
+  const clipId = `article-clip-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const clipPathData = locale === "fa" ? IMAGE_CLIP_RTL : IMAGE_CLIP_LTR;
+  const href = `/blog/${encodeURIComponent(slug)}`;
   const date = publishedAt ? formatArticleDate(locale, publishedAt) : "";
-  const badgeKey = kind ? KIND_LABEL_KEYS[kind] : undefined;
-  const badge = badgeKey ? t(badgeKey) : null;
+  const badge = category?.trim() || null;
   const readingLabel = readingMinutes ? t("readingTime", { minutes: readingMinutes }) : "";
 
   return (
     <article className="group max-w-[280px] flex w-full h-full select-none flex-col overflow-hidden rounded-xl bg-surface shadow1 ring-1 ring-border transition-shadow duration-200 hover:shadow-lg">
-      <Link href={href} prefetch={false} className={cn("relative block aspect-[16/9] shrink-0 overflow-hidden", focusRing)}>
-        <Image src={coverUrl} alt={title} fill sizes={imageSizes} draggable={false} className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-        {badge && <span className="absolute bottom-2.5 start-2.5 rounded-md bg-primary px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">{badge}</span>}
-      </Link>
+      <div className="relative shrink-0">
+        <Link
+          href={href}
+          prefetch={false}
+          style={{ clipPath: `url(#${clipId})` }}
+          className={cn("relative block aspect-[16/9] overflow-hidden", focusRing)}
+        >
+          <svg width="0" height="0" aria-hidden="true" focusable="false" className="absolute">
+            <defs>
+              <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+                <path d={clipPathData} />
+              </clipPath>
+            </defs>
+          </svg>
+          <Image src={coverUrl} alt={title} fill sizes={imageSizes} draggable={false} className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+        </Link>
+        {/* بیرون از clip تا برچسب داخل فضای بریده کامل دیده شود */}
+        {badge && (
+          <span className="pointer-events-none absolute bottom-0 start-2 z-10 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
+            {badge}
+          </span>
+        )}
+      </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-2 sm:p-3">
         <h3 className="line-clamp-2 min-h-10 text-xs xs:text-sm font-extrabold leading-5 text-foreground">

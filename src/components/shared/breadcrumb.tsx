@@ -70,7 +70,7 @@ export function Breadcrumb({
     <nav aria-label={label} className={className}>
       <ol
         className={cn(
-          "flex flex-wrap items-center gap-1.5",
+          "hide-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto whitespace-nowrap",
           sizeClasses[size],
           toneStyle.list,
         )}
@@ -87,14 +87,14 @@ export function Breadcrumb({
           return (
             <Fragment key={`${item.label}-${index}`}>
               {index > 0 && (
-                <li aria-hidden className="inline-flex items-center">
+                <li aria-hidden className="inline-flex shrink-0 items-center">
                   <CaretRight className="size-4 shrink-0 rtl:rotate-180" />
                 </li>
               )}
               <li
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
-                  "inline-flex items-center gap-1.5",
+                  "inline-flex shrink-0 items-center gap-1.5",
                   isCurrent && toneStyle.current,
                 )}
               >

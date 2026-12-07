@@ -1,20 +1,28 @@
 {
   "article": {
-    "backToArticles": "Back to articles",
-    "excerptLabel": "Overview",
-    "bodyLabel": "Article content",
+    "authorLabel": "Author",
+    "publishedLabel": "Published",
+    "readingTimeLabel": "Reading time",
+    "readingTimeValue": "{minutes, number} min",
     "errorTitle": "Article is unavailable",
     "errorHint": "Something went wrong while loading this article. Please try again in a moment.",
     "retry": "Try again",
     "card": {
-      "readingTime": "{minutes, number} min read",
-      "kind": {
-        "article": "Article",
-        "buying_guide": "Buying guide"
-      }
+      "readingTime": "{minutes, number} min read"
     },
     "breadcrumb": "Breadcrumb",
     "home": "Home",
+    "tocTitle": "Table of Contents",
+    "shareTitle": "Share This Article",
+    "shareOnX": "Share on X",
+    "shareOnFacebook": "Share on Facebook",
+    "shareOnTelegram": "Share on Telegram",
+    "copyLink": "Copy link",
+    "shareCopied": "Article link copied",
+    "shareCopyFailed": "Couldn't copy the link",
+    "popularTitle": "Popular Articles",
+    "relatedTitle": "Related Articles",
+    "viewAll": "View All",
     "articleCount": "{count, number} articles",
     "list": {
       "searchLabel": "Search articles",
@@ -30,7 +38,7 @@
       "sortLabel": "Sort by",
       "sortNewest": "Newest",
       "sortOldest": "Oldest",
-      "sortTitle": "Title",
+      "sortPopular": "Most popular",
       "pagination": "Article pages",
       "previous": "Previous",
       "next": "Next",

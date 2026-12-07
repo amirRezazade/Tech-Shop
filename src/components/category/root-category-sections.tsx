@@ -19,7 +19,7 @@ import { CategorySectionHeader } from "./category-section-header";
  * هستند؛ فقط داده و ترجمهٔ عنوان‌ها از این صفحه می‌آید. هر بخش بدون داده رندر
  * نمی‌شود تا عنوان یا فضای خالی روی صفحه نماند.
  */
-export async function RootCategorySections({ subcategories, bestsellers, newest, brands, articles, locale, dir }: { subcategories: RootSubcategory[]; bestsellers: CategoryProductCardData[]; newest: CategoryProductCardData[]; brands: RootBrand[]; articles: RootArticle[]; locale: string; dir: "rtl" | "ltr" }) {
+export async function RootCategorySections({ subcategories, bestsellers, newest, brands, articles, categoryName, locale, dir }: { subcategories: RootSubcategory[]; bestsellers: CategoryProductCardData[]; newest: CategoryProductCardData[]; brands: RootBrand[]; articles: RootArticle[]; categoryName: string; locale: string; dir: "rtl" | "ltr" }) {
   const t = await getTranslations("category.root");
   const countT = await getTranslations("category.detail");
 
@@ -135,7 +135,7 @@ export async function RootCategorySections({ subcategories, bestsellers, newest,
                 index: index + 1,
                 total: articleCards.length,
               }),
-              content: <ArticleCard slug={article.slug} title={article.title} excerpt={article.excerpt} kind={article.kind} coverUrl={article.coverUrl} publishedAt={article.published_at} readingMinutes={readingMinutes[article.slug]} locale={locale} imageSizes={CAROUSEL_IMAGE_SIZES.article} />,
+              content: <ArticleCard slug={article.slug} title={article.title} excerpt={article.excerpt} category={categoryName} coverUrl={article.coverUrl} publishedAt={article.published_at} readingMinutes={readingMinutes[article.slug]} locale={locale} imageSizes={CAROUSEL_IMAGE_SIZES.article} />,
             }))}
           />
         </section>

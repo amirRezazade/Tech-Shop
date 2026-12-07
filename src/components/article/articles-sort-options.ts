@@ -5,7 +5,7 @@ import type { SortOption } from "@/components/shared/sort-menu";
 const SORT_LABEL_KEYS: Record<ArticleSort, string> = {
   newest: "sortNewest",
   oldest: "sortOldest",
-  title: "sortTitle",
+  popular: "sortPopular",
 };
 
 /** گزینه‌های ترتیب مقاله‌ها؛ دادهٔ سریالایزبل برای SortMenu. */

@@ -28,9 +28,9 @@ const translationSchema = z.object({
 const articleRowSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
-  kind: z.string().nullish(),
   cover_image_path: z.string().nullish(),
   published_at: z.string().nullish(),
+  popularity: z.number().nullish(),
   article_translations: z.array(translationSchema).nullish(),
   article_categories: z.array(z.object({ category_id: z.string().min(1) })).nullish(),
 });
@@ -47,7 +47,7 @@ type ArticleRow = z.infer<typeof articleRowSchema>;
 type CategoryRow = z.infer<typeof categoryRowSchema>;
 
 const ARTICLE_INDEX_COLUMNS =
-  "id,slug,kind,cover_image_path,published_at,article_translations(locale,title,excerpt,body),article_categories(category_id)";
+  "id,slug,cover_image_path,published_at,popularity,article_translations(locale,title,excerpt,body),article_categories(category_id)";
 const CATEGORY_COLUMNS = "id,slug,category_translations(locale,name)";
 
 /** شناسه‌های UUID دیتابیس؛ ورودی غیرمنتظره به کوئری نمی‌رسد. */
@@ -57,7 +57,8 @@ export interface ArticleListItem {
   slug: string;
   title: string;
   excerpt: string;
-  kind: string | null;
+  /** نام دستهٔ مرتبط مقاله برای برچسب کارت؛ نبود دسته → رشتهٔ خالی. */
+  categoryName: string;
   coverUrl: string;
   publishedAt: string;
   readingMinutes: number;
@@ -83,6 +84,7 @@ export interface ArticlesPageResult {
 }
 
 interface IndexedArticle extends ArticleListItem {
+  popularity: number;
   categorySlugs: string[];
 }
 
@@ -161,22 +163,21 @@ async function loadArticleIndex(locale: string): Promise<ArticleIndex> {
     if (!coverUrl) return [];
 
     const translation = pickTranslation(row, locale);
-    const categorySlugs = [
-      ...new Set(
-        (row.article_categories ?? [])
-          .map((entry) => categoryById.get(entry.category_id)?.slug)
-          .filter((slug): slug is string => Boolean(slug)),
-      ),
-    ];
+    const rowCategories = (row.article_categories ?? [])
+      .map((entry) => categoryById.get(entry.category_id))
+      .filter((category): category is CategoryRow => Boolean(category));
+    const categorySlugs = [...new Set(rowCategories.map((category) => category.slug))];
+    const categoryName = rowCategories.map((category) => pickCategoryName(category, locale)).find(Boolean) ?? "";
 
     return [
       {
         slug: row.slug,
         title: translation.title,
         excerpt: translation.excerpt,
-        kind: row.kind ?? null,
+        categoryName,
         coverUrl,
         publishedAt: row.published_at ?? "",
+        popularity: row.popularity ?? 0,
         readingMinutes: estimateReadingMinutes(translation.body),
         categorySlugs,
       },
@@ -215,12 +216,13 @@ function matchesFilters(article: IndexedArticle, filters: ArticleFilters, locale
   return true;
 }
 
-function sortArticles(articles: IndexedArticle[], sort: ArticleSort, locale: string): IndexedArticle[] {
+function sortArticles(articles: IndexedArticle[], sort: ArticleSort): IndexedArticle[] {
   const sorted = [...articles];
   if (sort === "oldest") {
     sorted.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
-  } else if (sort === "title") {
-    sorted.sort((a, b) => a.title.localeCompare(b.title, locale));
+  } else if (sort === "popular") {
+    // محبوبیت برابر → جدیدترها بالاتر
+    sorted.sort((a, b) => b.popularity - a.popularity || b.publishedAt.localeCompare(a.publishedAt));
   } else {
     sorted.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   }
@@ -236,7 +238,6 @@ async function loadArticlesPage(locale: string, filters: ArticleFilters, sort: A
   const filtered = sortArticles(
     index.items.filter((article) => matchesFilters(article, filters, locale)),
     sort,
-    locale,
   );
 
   const start = (page - 1) * ARTICLES_PAGE_SIZE;
@@ -246,7 +247,7 @@ async function loadArticlesPage(locale: string, filters: ArticleFilters, sort: A
       slug: article.slug,
       title: article.title,
       excerpt: article.excerpt,
-      kind: article.kind,
+      categoryName: article.categoryName,
       coverUrl: article.coverUrl,
       publishedAt: article.publishedAt,
       readingMinutes: article.readingMinutes,

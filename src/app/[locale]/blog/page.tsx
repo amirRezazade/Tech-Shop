@@ -102,7 +102,7 @@ async function ArticlesListingSection({ locale, searchParams }: { locale: string
                 <ul className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] xs:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] sm:grid-cols-[repeat(auto-fit,minmax(min(100%,210px),1fr))] md:grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] lg:grid-cols-3 xl:grid-cols-4">
                   {data.articles.map((article) => (
                     <li key={article.slug} className="flex justify-center md:justify-start max-w-[280px]">
-                      <ArticleCard slug={article.slug} title={article.title} coverUrl={article.coverUrl} excerpt={article.excerpt} kind={article.kind} publishedAt={article.publishedAt} readingMinutes={article.readingMinutes} locale={locale} imageSizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 300px" />
+                      <ArticleCard slug={article.slug} title={article.title} coverUrl={article.coverUrl} excerpt={article.excerpt} category={article.categoryName} publishedAt={article.publishedAt} readingMinutes={article.readingMinutes} locale={locale} imageSizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 300px" />
                     </li>
                   ))}
                 </ul>

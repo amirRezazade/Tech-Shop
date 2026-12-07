@@ -33,17 +33,61 @@ const translationSchema = z.object({
 const articleRowSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
-  kind: z.string().nullish(),
   cover_image_path: z.string().nullish(),
   author_name: z.string().nullish(),
   published_at: z.string().nullish(),
+  popularity: z.number().nullish(),
   article_translations: z.array(translationSchema).nullish(),
+  article_categories: z.array(z.object({ category_id: z.string().min(1) })).nullish(),
+});
+
+const articleDetailRowSchema = z.object({
+  slug: z.string().min(1),
+  title: z.string().nullish(),
+  excerpt: z.string().nullish(),
+  body: z.string().nullish(),
+  cover_image_path: z.string().nullish(),
+  author_name: z.string().nullish(),
+  published_at: z.string().nullish(),
+  categories: z
+    .array(z.object({ name: z.string().nullish(), category_slug: z.string().nullish() }))
+    .nullish(),
+  related: z
+    .array(
+      z.object({
+        slug: z.string().min(1),
+        title: z.string().nullish(),
+        excerpt: z.string().nullish(),
+        cover_image_path: z.string().nullish(),
+        published_at: z.string().nullish(),
+        categories: z
+          .array(z.object({ name: z.string().nullish(), slug: z.string().nullish() }))
+          .nullish(),
+      }),
+    )
+    .nullish(),
+});
+
+type ArticleDetailRow = z.infer<typeof articleDetailRowSchema>;
+
+const categoryRowSchema = z.object({
+  id: z.string().min(1),
+  slug: z.string().min(1),
+  category_translations: z
+    .array(z.object({ locale: z.string().min(1), name: z.string().nullish() }))
+    .nullish(),
 });
 
 type ArticleRow = z.infer<typeof articleRowSchema>;
+type CategoryRow = z.infer<typeof categoryRowSchema>;
 
-const ARTICLE_COLUMNS = "id,slug,kind,cover_image_path,author_name,published_at,article_translations(locale,title,excerpt,body)";
-const ARTICLE_DETAIL_COLUMNS = "id,slug,cover_image_path,author_name,published_at,article_translations(locale,title,excerpt,body)";
+const ARTICLE_COLUMNS =
+  "id,slug,cover_image_path,author_name,published_at,popularity,article_translations(locale,title,excerpt,body),article_categories(category_id)";
+const CATEGORY_COLUMNS = "id,slug,category_translations(locale,name)";
+const ARTICLE_DETAIL_RPC_PATH = "/rest/v1/rpc/get_article_detail";
+
+/** شناسه‌های UUID دیتابیس؛ ورودی غیرمنتظره به کوئری نمی‌رسد. */
+const categoryIdSchema = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
 
 /** اسلاگ فقط از حروف/اعداد لاتین و خط تیره تشکیل میشود (ورودی مسیر کاربر) */
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -63,10 +107,12 @@ export interface HomeArticle {
   slug: string;
   title: string;
   excerpt: string;
-  kind: string | null;
+  /** نام دستهٔ مرتبط مقاله برای برچسب کارت؛ نبود دسته → رشتهٔ خالی. */
+  categoryName: string;
   coverImageUrl: string;
   authorName: string;
   publishedAt: string;
+  popularity: number;
   readingMinutes: number;
 }
 
@@ -75,9 +121,25 @@ export interface HomeArticlesResult {
   status: "ok" | "error";
 }
 
+/** دستهٔ مقاله به زبان جاری؛ نام برای برچسب و اسلاگ برای لینک فیلتر فهرست. */
+export interface ArticleCategoryRef {
+  slug: string;
+  name: string;
+}
+
+/** مقالات مرتبط همان‌طور که get_article_detail برمی‌گرداند. */
+export interface RelatedArticle {
+  slug: string;
+  title: string;
+  excerpt: string;
+  /** نام دستهٔ article به زبان جاری؛ نبود دسته → رشتهٔ خالی. */
+  categoryName: string;
+  coverImageUrl: string;
+  publishedAt: string;
+}
+
 /** قرارداد UI: صفحهٔ جزئیات یک مقاله */
 export interface ArticleDetail {
-  id: string;
   slug: string;
   title: string;
   excerpt: string;
@@ -85,6 +147,8 @@ export interface ArticleDetail {
   coverImageUrl: string | null;
   authorName: string;
   publishedAt: string;
+  categories: ArticleCategoryRef[];
+  related: RelatedArticle[];
 }
 
 export interface ArticleDetailResult {
@@ -92,7 +156,14 @@ export interface ArticleDetailResult {
   status: "ok" | "error";
 }
 
-/** ترجمهٔ زبان درخواستی، بعد en، بعد fa؛ اگر هیچکدام نبود اسلاگ */
+/** نام دسته به زبان درخواستی، بعد en، بعد fa؛ اگر هیچکدام نبود اسلاگ */
+function pickCategoryName(row: CategoryRow, locale: string): string {
+  const translations = row.category_translations ?? [];
+  const ordered = [locale, ...FALLBACK_LOCALES];
+  return ordered.map((candidate) => translations.find((item) => item.locale === candidate)?.name?.trim()).find(Boolean) ?? row.slug;
+}
+
+/** ترجمهٔ زبان درخواستی، بعد en، بعد fa؛ اگر هیچ‌کدام نبود اسلاگ */
 function pickTranslation(
   row: ArticleRow,
   locale: string,
@@ -117,14 +188,14 @@ function pickTranslation(
  * فیلترها فقط از همین فایل میآیند (هیچ ورودی خام کاربر به کوئری نمیرسد).
  * خطای شبکه/شکل داده → null تا فراخوان وضعیت error را تشخیص دهد.
  */
-async function fetchPublishedArticleRows(): Promise<ArticleRow[] | null> {
+async function fetchPublishedArticleRows(limit = MAX_HOME_ARTICLES): Promise<ArticleRow[] | null> {
   const url = new URL("/rest/v1/articles", env.NEXT_PUBLIC_SUPABASE_URL);
   url.searchParams.set("select", ARTICLE_COLUMNS);
   url.searchParams.set("status", "eq.published");
   // فقط مقالاتی که پوستر دارند وارد اسلایدر شوند تا تصویر شکسته رندر نشود.
   url.searchParams.set("cover_image_path", "not.is.null");
   url.searchParams.set("order", "published_at.desc");
-  url.searchParams.set("limit", String(MAX_HOME_ARTICLES));
+  url.searchParams.set("limit", String(limit));
 
   try {
     const res = await fetch(url, {
@@ -144,33 +215,76 @@ async function fetchPublishedArticleRows(): Promise<ArticleRow[] | null> {
   }
 }
 
+/** ردیف دیتابیس → قرارداد کارت مقاله؛ مقالات بدون پوستر null می‌شوند. */
+function toHomeArticle(row: ArticleRow, locale: string, categoryNames: Map<string, string>): HomeArticle | null {
+  const coverImageUrl = buildArticleCoverUrl(env.NEXT_PUBLIC_SUPABASE_URL, row.cover_image_path);
+  if (!coverImageUrl) return null;
+
+  const translation = pickTranslation(row, locale);
+  const categoryName =
+    (row.article_categories ?? []).map((entry) => categoryNames.get(entry.category_id)).find(Boolean) ?? "";
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: translation.title,
+    excerpt: translation.excerpt,
+    categoryName,
+    coverImageUrl,
+    authorName: row.author_name?.trim() ?? "",
+    publishedAt: row.published_at ?? "",
+    popularity: row.popularity ?? 0,
+    readingMinutes: estimateReadingMinutes(translation.body),
+  };
+}
+
+/** نام دسته‌های به‌کاررفته در ردیف‌ها؛ شناسه‌ها فقط از خود دیتابیس می‌آیند. */
+async function fetchCategoryRows(ids: string[]): Promise<CategoryRow[] | null> {
+  const valid = [...new Set(ids.filter((id) => categoryIdSchema.safeParse(id).success))];
+  if (valid.length === 0) return [];
+
+  const url = new URL("/rest/v1/categories", env.NEXT_PUBLIC_SUPABASE_URL);
+  url.searchParams.set("select", CATEGORY_COLUMNS);
+  url.searchParams.set("is_active", "eq.true");
+  url.searchParams.set("id", `in.(${valid.map((id) => `"${id}"`).join(",")})`);
+
+  try {
+    const res = await fetch(url, {
+      headers: {
+        apikey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
+      },
+    });
+    if (!res.ok) {
+      console.error(`[dal/articles] Supabase responded ${res.status}`);
+      return null;
+    }
+    return z.array(categoryRowSchema).parse(await res.json());
+  } catch (error) {
+    console.error("[dal/articles] Failed to load article categories:", error);
+    return null;
+  }
+}
+
+async function resolveCategoryNames(rows: ArticleRow[], locale: string): Promise<Map<string, string>> {
+  const ids = rows.flatMap((row) => (row.article_categories ?? []).map((entry) => entry.category_id));
+  const categories = await fetchCategoryRows(ids);
+  if (!categories) throw new Error("Failed to load article categories");
+  return new Map(categories.map((row) => [row.id, pickCategoryName(row, locale)]));
+}
+
 async function loadHomeArticles(locale: string): Promise<HomeArticle[]> {
   "use cache";
   cacheTag("articles");
   cacheLife("storefront");
 
   const rows = await fetchPublishedArticleRows();
-  // خطا پرتاب میشود تا وارد کش نشود و درخواست بعدی دوباره تلاش کند.
+  // خطا پرتاب می‌شود تا وارد کش نشود و درخواست بعدی دوباره تلاش کند.
   if (!rows) throw new Error("Failed to load articles");
 
+  const categoryNames = await resolveCategoryNames(rows, locale);
   return rows.flatMap((row) => {
-    const coverImageUrl = buildArticleCoverUrl(env.NEXT_PUBLIC_SUPABASE_URL, row.cover_image_path);
-    if (!coverImageUrl) return [];
-
-    const translation = pickTranslation(row, locale);
-    return [
-      {
-        id: row.id,
-        slug: row.slug,
-        title: translation.title,
-        excerpt: translation.excerpt,
-        kind: row.kind ?? null,
-        coverImageUrl,
-        authorName: row.author_name?.trim() ?? "",
-        publishedAt: row.published_at ?? "",
-        readingMinutes: estimateReadingMinutes(translation.body),
-      },
-    ];
+    const article = toHomeArticle(row, locale, categoryNames);
+    return article ? [article] : [];
   });
 }
 
@@ -232,29 +346,32 @@ export async function getArticleReadingMinutes(slugs: string[], locale: string):
   }
 }
 
-/** اسلاگ نامعتبر یا مقالهٔ ناموجود → null تا صفحه notFound() شود. */
-async function fetchArticleRow(slug: string): Promise<ArticleRow | null> {
+/**
+ * get_article_detail: جزئیات، دسته‌ها و مقالات مرتبط را یک‌جا می‌دهد؛
+ * اسلاگ نامعتبر یا مقالهٔ ناموجود → null تا صفحه notFound() شود.
+ */
+async function fetchArticleDetailRow(slug: string, locale: string): Promise<ArticleDetailRow | null> {
   if (!slugSchema.safeParse(slug).success) return null;
 
-  const url = new URL("/rest/v1/articles", env.NEXT_PUBLIC_SUPABASE_URL);
-  url.searchParams.set("select", ARTICLE_DETAIL_COLUMNS);
-  url.searchParams.set("slug", `eq.${slug}`);
-  url.searchParams.set("status", "eq.published");
-  url.searchParams.set("limit", "1");
-
+  const url = new URL(ARTICLE_DETAIL_RPC_PATH, env.NEXT_PUBLIC_SUPABASE_URL);
   try {
     const res = await fetch(url, {
+      method: "POST",
       headers: {
         apikey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
         Authorization: `Bearer ${env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json",
       },
+      body: JSON.stringify({ p_slug: slug, p_locale: locale }),
     });
     if (!res.ok) {
       console.error(`[dal/articles] Supabase responded ${res.status}`);
       throw new Error(`Supabase responded ${res.status}`);
     }
-    const rows = z.array(articleRowSchema).parse(await res.json());
-    return rows[0] ?? null;
+    // پاسخ مقالهٔ ناموجود null است؛ JSON خالی نباید وارد کش شود.
+    const json: unknown = await res.json();
+    if (json == null) return null;
+    return articleDetailRowSchema.parse(json);
   } catch (error) {
     console.error("[dal/articles] Failed to load article:", error);
     throw new Error("Failed to load article");
@@ -266,19 +383,41 @@ async function loadArticleDetail(slug: string, locale: string): Promise<ArticleD
   cacheTag("articles");
   cacheLife("storefront");
 
-  const row = await fetchArticleRow(slug);
+  const row = await fetchArticleDetailRow(slug, locale);
   if (!row) return null;
 
-  const translation = pickTranslation(row, locale);
+  const categories = (row.categories ?? []).flatMap((category) =>
+    category.category_slug
+      ? [{ slug: category.category_slug, name: category.name?.trim() || category.category_slug }]
+      : [],
+  );
+
+  // فقط مقالاتی که پوستر قابل ساخت دارند؛ بقیه تصویر شکسته می‌دهند.
+  const related = (row.related ?? []).flatMap((item) => {
+    const coverImageUrl = buildArticleCoverUrl(env.NEXT_PUBLIC_SUPABASE_URL, item.cover_image_path);
+    if (!coverImageUrl) return [];
+    return [
+      {
+        slug: item.slug,
+        title: item.title?.trim() || item.slug,
+        excerpt: item.excerpt ?? "",
+        categoryName: (item.categories ?? []).map((category) => category.name?.trim() || category.slug).find(Boolean) ?? "",
+        coverImageUrl,
+        publishedAt: item.published_at ?? "",
+      },
+    ];
+  });
+
   return {
-    id: row.id,
     slug: row.slug,
-    title: translation.title,
-    excerpt: translation.excerpt,
-    body: translation.body,
+    title: row.title?.trim() || row.slug,
+    excerpt: row.excerpt ?? "",
+    body: row.body ?? "",
     coverImageUrl: buildArticleCoverUrl(env.NEXT_PUBLIC_SUPABASE_URL, row.cover_image_path),
     authorName: row.author_name?.trim() ?? "",
     publishedAt: row.published_at ?? "",
+    categories,
+    related,
   };
 }
 

@@ -20,7 +20,7 @@ export function ArticlesRail({ articles, dir, locale }: { articles: HomeArticle[
       <SectionHeader
         title={t("title")}
         subtitle={t("subtitle")}
-        viewAll={{ href: "/articles", label: t("viewAll") }}
+        viewAll={{ href: "/blog", label: t("viewAll") }}
         align="start"
       />
       <Carousel
@@ -38,7 +38,7 @@ export function ArticlesRail({ articles, dir, locale }: { articles: HomeArticle[
               slug={article.slug}
               title={article.title}
               excerpt={article.excerpt}
-              kind={article.kind}
+              category={article.categoryName}
               coverUrl={article.coverImageUrl}
               publishedAt={article.publishedAt}
               readingMinutes={article.readingMinutes}

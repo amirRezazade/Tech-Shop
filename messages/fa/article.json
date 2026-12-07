@@ -1,20 +1,28 @@
 {
   "article": {
-    "backToArticles": "بازگشت به مقاله‌ها",
-    "excerptLabel": "خلاصه",
-    "bodyLabel": "متن مقاله",
+    "authorLabel": "نویسنده",
+    "publishedLabel": "تاریخ انتشار",
+    "readingTimeLabel": "زمان مطالعه",
+    "readingTimeValue": "{minutes, number} دقیقه",
     "errorTitle": "مقاله در دسترس نیست",
     "errorHint": "دریافت این مقاله با خطا مواجه شد. لطفاً کمی بعد دوباره تلاش کنید.",
     "retry": "تلاش دوباره",
     "card": {
-      "readingTime": "{minutes, number} دقیقه مطالعه",
-      "kind": {
-        "article": "مقاله",
-        "buying_guide": "راهنمای خرید"
-      }
+      "readingTime": "{minutes, number} دقیقه مطالعه"
     },
     "breadcrumb": "مسیر صفحه",
     "home": "خانه",
+    "tocTitle": "فهرست مطالب",
+    "shareTitle": "اشتراک‌گذاری این مقاله",
+    "shareOnX": "اشتراک در X",
+    "shareOnFacebook": "اشتراک در فیسبوک",
+    "shareOnTelegram": "اشتراک در تلگرام",
+    "copyLink": "کپی لینک",
+    "shareCopied": "لینک مقاله کپی شد",
+    "shareCopyFailed": "کپی لینک ممکن نشد",
+    "popularTitle": "مقالات محبوب",
+    "relatedTitle": "مقالات مرتبط",
+    "viewAll": "مشاهده همه",
     "articleCount": "{count, number} مقاله",
     "list": {
       "searchLabel": "جستجو در مقاله‌ها",
@@ -30,7 +38,7 @@
       "sortLabel": "مرتب‌سازی",
       "sortNewest": "جدیدترین",
       "sortOldest": "قدیمی‌ترین",
-      "sortTitle": "عنوان",
+      "sortPopular": "محبوب‌ترین",
       "pagination": "صفحه‌بندی مقاله‌ها",
       "previous": "قبلی",
       "next": "بعدی",

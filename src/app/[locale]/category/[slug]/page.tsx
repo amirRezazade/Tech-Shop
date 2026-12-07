@@ -138,7 +138,7 @@ async function RootCategoryPageView({ data, slug, locale }: { data: RootCategory
   return (
     <main>
       <RootCategoryHero category={data.category} productCount={data.productCount} dir={dir} />
-      <RootCategorySections subcategories={data.subcategories} bestsellers={toCards(data.bestsellers, ids)} newest={toCards(data.newest, ids)} brands={data.brands} articles={data.articles} locale={locale} dir={dir} />
+      <RootCategorySections subcategories={data.subcategories} bestsellers={toCards(data.bestsellers, ids)} newest={toCards(data.newest, ids)} brands={data.brands} articles={data.articles} categoryName={data.category.name} locale={locale} dir={dir} />
     </main>
   );
 }
