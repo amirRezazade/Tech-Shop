@@ -26,7 +26,6 @@
   "nav": {
     "home": "خانه",
     "shop": "فروشگاه",
-    "deals": "تخفیف‌ها",
     "articles": "مقاله‌ها",
     "compare": "مقایسه",
     "about": "درباره ما",
@@ -46,7 +45,6 @@
     "dealDiscount": "{percent, number}% تخفیف",
     "hotDeal": "پیشنهاد داغ",
     "viewProduct": "مشاهده محصول",
-    "specialOffers": "آفرهای ویژه",
     "newArrivals": "جدیدترین‌ها",
     "primaryNavigation": "ناوبری اصلی",
     "sectionsNavigation": "بخش‌های سایت",
@@ -72,7 +70,6 @@
     "trackOrder": "پیگیری سفارش",
     "support": "پشتیبانی",
     "articles": "مقاله‌ها",
-    "deals": "تخفیف‌ها",
     "paymentMethods": "روش‌های پرداخت",
     "followUs": "ما را دنبال کنید",
     "socialLabel": "تک شاپ در {platform}",

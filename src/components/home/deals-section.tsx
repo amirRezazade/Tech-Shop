@@ -52,7 +52,7 @@ export async function DealsSection({ dir, locale, products }: { dir: "rtl" | "lt
             <p className="my-2.5 max-w-sm text-[13px] leading-6 text-text-secondary sm:text-sm sm:leading-7">{t("description")}</p>
 
             <div className="mt-4 flex flex-col gap-4 xs:flex-row items-start sm:items-center xs:justify-between lg:flex-col lg:items-start">
-              <Link href="/deals" className={cn("gradient-brand inline-flex h-10 w-fit items-center gap-2 rounded-full px-4 text-[13px] font-bold shadow-sm transition-all duration-150 hover:brightness-110 active:scale-[0.99] sm:h-11 sm:px-5 sm:text-sm lg:h-12 lg:px-6 lg:text-[15px] lg:order-2", focusRing)}>
+              <Link href="/shop?sort=discount" className={cn("gradient-brand inline-flex h-10 w-fit items-center gap-2 rounded-full px-4 text-[13px] font-bold shadow-sm transition-all duration-150 hover:brightness-110 active:scale-[0.99] sm:h-11 sm:px-5 sm:text-sm lg:h-12 lg:px-6 lg:text-[15px] lg:order-2", focusRing)}>
                 {t("primaryCta")}
                 <ArrowRight className="size-4 shrink-0 rtl:rotate-180" weight="bold" aria-hidden />
               </Link>

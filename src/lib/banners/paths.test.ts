@@ -29,7 +29,7 @@ describe("buildBannerImageUrl", () => {
 describe("toSafeInternalHref", () => {
   it("مسیرهای داخلی را می‌پذیرد", () => {
     expect(toSafeInternalHref("/category/audio")).toBe("/category/audio");
-    expect(toSafeInternalHref("  /deals  ")).toBe("/deals");
+    expect(toSafeInternalHref("  /blog  ")).toBe("/blog");
     expect(toSafeInternalHref("/product/orbit-x1?ref=hero")).toBe(
       "/product/orbit-x1?ref=hero",
     );

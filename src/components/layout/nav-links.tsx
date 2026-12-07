@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Fire, Sparkle } from "@phosphor-icons/react/dist/ssr";
+import { Sparkle } from "@phosphor-icons/react/dist/ssr";
 import { Link, usePathname } from "@/i18n/navigation";
 import { isNavLinkActive } from "@/lib/nav-active";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,7 @@ export function NavLinks({ withSpecial = false }: { withSpecial?: boolean }) {
   const links = [
     { href: "/", label: t("home") },
     { href: "/shop", label: t("shop") },
-    { href: "/deals", label: t("deals") },
+    { href: "/blog", label: t("articles") },
     { href: "/about", label: t("about") },
   ] as const;
 
@@ -41,13 +41,6 @@ export function NavLinks({ withSpecial = false }: { withSpecial?: boolean }) {
 
       {withSpecial && (
         <div className="ms-auto hidden shrink-0 items-center gap-4 ps-2 md:flex xl:hidden">
-          <Link
-            href="/deals"
-            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap py-1.5 text-sm font-semibold text-primary-text transition-colors hover:text-primary-hover"
-          >
-            <Fire className="h-4 w-4" aria-hidden />
-            {t("specialOffers")}
-          </Link>
           <Link
             href="/shop?sort=newest"
             className="flex shrink-0 items-center gap-1.5 whitespace-nowrap py-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary-text"

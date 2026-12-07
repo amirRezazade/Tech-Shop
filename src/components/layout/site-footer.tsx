@@ -41,7 +41,6 @@ export function SiteFooter() {
 
   const moreLinks = [
     { href: "/blog", label: t("articles") },
-    { href: "/deals", label: t("deals") },
     { href: "/privacy", label: t("privacy") },
     { href: "/terms", label: t("terms") },
   ] as const;

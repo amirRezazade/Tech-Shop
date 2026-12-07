@@ -26,7 +26,6 @@
   "nav": {
     "home": "Home",
     "shop": "Shop",
-    "deals": "Deals",
     "articles": "Articles",
     "compare": "Compare",
     "about": "About us",
@@ -46,7 +45,6 @@
     "dealDiscount": "{percent}% off",
     "hotDeal": "Hot deal",
     "viewProduct": "View product",
-    "specialOffers": "Special Offers",
     "newArrivals": "New Arrivals",
     "primaryNavigation": "Main navigation",
     "sectionsNavigation": "Sections",
@@ -72,7 +70,6 @@
     "trackOrder": "Track Order",
     "support": "Support",
     "articles": "Articles",
-    "deals": "Deals",
     "paymentMethods": "Payment Methods",
     "followUs": "Follow us",
     "socialLabel": "Tech Shop on {platform}",

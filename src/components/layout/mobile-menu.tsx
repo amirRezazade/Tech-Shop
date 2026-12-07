@@ -9,7 +9,7 @@ import {
   List,
   X,
   Storefront,
-  Percent,
+  Newspaper,
   ArrowsLeftRight,
   Info,
   Phone,
@@ -132,7 +132,7 @@ export function MobileMenu({ tree }: { tree: CategoryNode[] }) {
   const mainLinks = [
     { href: "/", label: t("home"), icon: House },
     { href: "/shop", label: t("shop"), icon: Storefront },
-    { href: "/deals", label: t("deals"), icon: Percent },
+    { href: "/blog", label: t("articles"), icon: Newspaper },
     { href: "/compare", label: t("compare"), icon: ArrowsLeftRight },
     { href: "/about", label: t("about"), icon: Info },
     { href: "/contact", label: t("contact"), icon: Phone },

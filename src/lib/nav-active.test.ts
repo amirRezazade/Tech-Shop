@@ -11,8 +11,8 @@ describe("isNavLinkActive", () => {
   it("لینک روی خودش و زیرمسیرهایش فعال است", () => {
     expect(isNavLinkActive("/shop", "/shop")).toBe(true);
     expect(isNavLinkActive("/shop", "/shop/audio")).toBe(true);
-    expect(isNavLinkActive("/deals", "/deals")).toBe(true);
-    expect(isNavLinkActive("/deals", "/deals/black-friday")).toBe(true);
+    expect(isNavLinkActive("/blog", "/blog")).toBe(true);
+    expect(isNavLinkActive("/blog", "/blog/some-post")).toBe(true);
   });
 
   it("روی مرز اسلش تطبیق می‌دهد، نه روی پیشوند حرفی", () => {
@@ -23,7 +23,7 @@ describe("isNavLinkActive", () => {
   it("صفحه‌ی دسته‌بندی، فروشگاه را فعال می‌کند", () => {
     expect(isNavLinkActive("/shop", "/category/audio")).toBe(true);
     expect(isNavLinkActive("/shop", "/category/home-living")).toBe(true);
-    expect(isNavLinkActive("/deals", "/category/audio")).toBe(false);
+    expect(isNavLinkActive("/blog", "/category/audio")).toBe(false);
   });
 
   it("صفحه‌ی محصول هیچ لینکی را فعال نمی‌کند", () => {
