@@ -4,7 +4,9 @@ import createNextIntlPlugin from "next-intl/plugin";
 // مسیر صریح فایل پیکربندی i18n — next-intl از اینجا messages و locale را می‌خواند
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-const DAY = 24 * 60 * 60;
+const MINUTE = 60;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
 
 /**
  * دامنهٔ Storage سوپابیس برای بهینه‌سازی تصاویر.
@@ -24,16 +26,40 @@ try {
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    /**
+     * کش سمت مرورگر (router cache): سقف استفاده از صفحهٔ دیده‌شده بدون چک سرور؛
+     * پیش‌فرض dynamic صفر است و هر ناوبری به سرور می‌رود. ۳۰ ثانیه تعادل بین
+     * سرعت ناوبری و تازگی قیمت/موجودی است.
+     */
+    staleTimes: {
+      dynamic: 30,
+      static: 300,
+    },
+  },
   cacheLife: {
     /**
-     * محتوای نسبتاً پایدار فروشگاه (کاتالوگ، دستهها، برندها، بنرها، مقالات):
-     * کلاینت تا ۳ روز از کش استفاده میکند، سرور هر ۵ روز بهصورت پسزمینه تازه
-     * میشود و بعد از ۷ روز منقضی میشود. پروژهٔ دمو است، نیازی به تازهسازی دقیقهای نیست.
+     * TTLها فقط «بیمه» هستند؛ پاک‌سازی واقعی با تگ‌ها از POST /api/revalidate
+     * انجام می‌شود. مقادیر طوری تنظیم شده‌اند که حتی اگر webhook دیتابیس قطع
+     * باشد، قیمت/موجودی بیشتر از ۱ ساعت کهنه نماند.
+     *  - storefront: کاتالوگ، دسته‌ها، برندها، بنرها و محصولات
+     *  - content:    مقالات (حداکثر ۶ ساعت)
+     *  - daily:      پرفروش‌ها (حداکثر ۱ روز)
      */
     storefront: {
-      stale: 3 * DAY,
-      revalidate: 5 * DAY,
-      expire: 7 * DAY,
+      stale: 5 * MINUTE,
+      revalidate: HOUR,
+      expire: HOUR,
+    },
+    content: {
+      stale: 5 * MINUTE,
+      revalidate: 6 * HOUR,
+      expire: 6 * HOUR,
+    },
+    daily: {
+      stale: 5 * MINUTE,
+      revalidate: DAY,
+      expire: DAY,
     },
   },
   images: {

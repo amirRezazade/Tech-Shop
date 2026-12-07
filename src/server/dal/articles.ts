@@ -275,7 +275,7 @@ async function resolveCategoryNames(rows: ArticleRow[], locale: string): Promise
 async function loadHomeArticles(locale: string): Promise<HomeArticle[]> {
   "use cache";
   cacheTag("articles");
-  cacheLife("storefront");
+  cacheLife("content");
 
   const rows = await fetchPublishedArticleRows();
   // خطا پرتاب می‌شود تا وارد کش نشود و درخواست بعدی دوباره تلاش کند.
@@ -310,7 +310,7 @@ const readingRowSchema = z.object({
 async function loadArticleReadingMinutes(slugs: string[], locale: string): Promise<Record<string, number>> {
   "use cache";
   cacheTag("articles", ...slugs.map((slug) => `article:${slug}`));
-  cacheLife("storefront");
+  cacheLife("content");
 
   const valid = slugs.filter((slug) => slugSchema.safeParse(slug).success);
   if (valid.length === 0) return {};
@@ -380,8 +380,8 @@ async function fetchArticleDetailRow(slug: string, locale: string): Promise<Arti
 
 async function loadArticleDetail(slug: string, locale: string): Promise<ArticleDetail | null> {
   "use cache";
-  cacheTag("articles");
-  cacheLife("storefront");
+  cacheTag("articles", `article:${slug}`);
+  cacheLife("content");
 
   const row = await fetchArticleDetailRow(slug, locale);
   if (!row) return null;

@@ -1133,8 +1133,8 @@ export async function getCategoryProductCounts(): Promise<{
 async function loadBestSellerProducts(limit: number, days: number): Promise<ProductSummary[]> {
   "use cache";
   cacheTag("products");
-  // پرفروشها روزی یکبار تازه میشوند (پروفایل «days»)
-  cacheLife("days");
+  // پرفروش‌ها حداکثر روزی یک‌بار تازه می‌شوند (پروفایل «daily»); تگ products پاک‌سازی فوری می‌دهد
+  cacheLife("daily");
 
   const { data, error } = await getPublicSupabaseClient().rpc(BESTSELLERS_RPC, {
     p_days: days,
