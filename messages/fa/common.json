@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "نکسورا",
+    "appName": "تک شاپ",
     "tagline": "تکنولوژی و لایف‌استایل، یک‌جا",
     "search": "جستجوی محصولات...",
     "cart": "سبد خرید",
@@ -75,7 +75,7 @@
     "deals": "تخفیف‌ها",
     "paymentMethods": "روش‌های پرداخت",
     "followUs": "ما را دنبال کنید",
-    "socialLabel": "نکسورا در {platform}",
+    "socialLabel": "تک شاپ در {platform}",
     "backToTop": "بازگشت به بالا",
     "paymentVisa": "ویزا",
     "paymentMastercard": "مسترکارت",

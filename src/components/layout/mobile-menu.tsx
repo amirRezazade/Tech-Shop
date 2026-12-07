@@ -183,7 +183,7 @@ export function MobileMenu({ tree }: { tree: CategoryNode[] }) {
               if (
                 closing &&
                 e.target === e.currentTarget &&
-                e.animationName.startsWith("nexora-drawer-out")
+                e.animationName.startsWith("techshop-drawer-out")
               ) {
                 finishClose();
               }

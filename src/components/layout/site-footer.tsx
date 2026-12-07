@@ -117,7 +117,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col items-center gap-4 border-t border-border pt-5 sm:flex-row sm:justify-between">
-          <p className="text-xs text-text-muted">© Nexora. {t("rights")}</p>
+          <p className="text-xs text-text-muted">© {common("appName")}. {t("rights")}</p>
           <div className="flex items-center gap-3">
             <LanguageSwitcher placement="top" align="end" />
             <ScrollToTop label={t("backToTop")} />

@@ -391,7 +391,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 /* بج شماره‌ی سبد: پاپ ظاهر شدن با easing فنری */
-@keyframes nexora-badge-pop {
+@keyframes techshop-badge-pop {
   from {
     transform: scale(0.5);
     opacity: 0;
@@ -403,7 +403,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .cart-badge {
-  animation: nexora-badge-pop 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: techshop-badge-pop 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 /* ─────────────────────────────────────────────
@@ -411,7 +411,7 @@ input[type="search"]::-webkit-search-cancel-button {
    باز شدن با محو + کمی حرکت/بزرگ‌نمایی از سمت لنگر، تا ظاهر شدن
    «یهویی» نباشد. جهت حرکت (پایین/بالا) به محل قرارگیری پنل بستگی دارد.
    ───────────────────────────────────────────── */
-@keyframes nexora-popover-in {
+@keyframes techshop-popover-in {
   from {
     opacity: 0;
     transform: translateY(-6px) scale(0.97);
@@ -422,7 +422,7 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-@keyframes nexora-popover-in-up {
+@keyframes techshop-popover-in-up {
   from {
     opacity: 0;
     transform: translateY(6px) scale(0.97);
@@ -435,12 +435,12 @@ input[type="search"]::-webkit-search-cancel-button {
 
 .menu-pop {
   transform-origin: top center;
-  animation: nexora-popover-in 160ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: techshop-popover-in 160ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 .menu-pop-up {
   transform-origin: bottom center;
-  animation: nexora-popover-in-up 160ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: techshop-popover-in-up 160ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 /*
@@ -475,7 +475,7 @@ input[type="search"]::-webkit-search-cancel-button {
  * بنابراین ردیف «هیچ‌وقت» بلافاصله از صفحه پرت نمی‌شود.
  * مدت این انیمیشن باید با EXIT_DURATION_MS در use-exit-removal هم‌خوان باشد.
  */
-@keyframes nexora-item-out {
+@keyframes techshop-item-out {
   from {
     opacity: 1;
     max-height: 8rem;
@@ -492,7 +492,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .menu-item-exit {
   overflow: hidden;
   pointer-events: none;
-  animation: nexora-item-out 180ms ease-in both;
+  animation: techshop-item-out 180ms ease-in both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -501,7 +501,7 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-@keyframes nexora-overlay-in {
+@keyframes techshop-overlay-in {
   from {
     opacity: 0;
   }
@@ -510,7 +510,7 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-@keyframes nexora-drawer-in-ltr {
+@keyframes techshop-drawer-in-ltr {
   from {
     opacity: 0;
     transform: translateX(-100%);
@@ -521,7 +521,7 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-@keyframes nexora-drawer-in-rtl {
+@keyframes techshop-drawer-in-rtl {
   from {
     opacity: 0;
     transform: translateX(100%);
@@ -533,7 +533,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 /* خروج: بک‌دراپ fade و پنل slide به بیرون (هم‌جهت ورود) */
-@keyframes nexora-overlay-out {
+@keyframes techshop-overlay-out {
   from {
     opacity: 1;
   }
@@ -542,7 +542,7 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-@keyframes nexora-drawer-out-ltr {
+@keyframes techshop-drawer-out-ltr {
   from {
     opacity: 1;
     transform: translateX(0);
@@ -553,7 +553,7 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
-@keyframes nexora-drawer-out-rtl {
+@keyframes techshop-drawer-out-rtl {
   from {
     opacity: 1;
     transform: translateX(0);
@@ -615,30 +615,30 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 .menu-backdrop {
-  animation: nexora-overlay-in 180ms ease-out both;
+  animation: techshop-overlay-in 180ms ease-out both;
 }
 
 .menu-panel {
-  animation: nexora-drawer-in-ltr 260ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: techshop-drawer-in-ltr 260ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 [dir="rtl"] .menu-panel {
-  animation-name: nexora-drawer-in-rtl;
+  animation-name: techshop-drawer-in-rtl;
 }
 
 [data-closing="true"] .menu-backdrop,
 .menu-backdrop[data-closing="true"] {
-  animation: nexora-overlay-out 160ms ease-in both;
+  animation: techshop-overlay-out 160ms ease-in both;
 }
 
 [data-closing="true"] .menu-panel,
 .menu-panel[data-closing="true"] {
-  animation: nexora-drawer-out-ltr 200ms ease-in both;
+  animation: techshop-drawer-out-ltr 200ms ease-in both;
 }
 
 [dir="rtl"] [data-closing="true"] .menu-panel,
 [dir="rtl"] .menu-panel[data-closing="true"] {
-  animation-name: nexora-drawer-out-rtl;
+  animation-name: techshop-drawer-out-rtl;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -772,57 +772,57 @@ input[type="search"]::-webkit-search-cancel-button {
    ───────────────────────────────────────────── */
 :root {
   /* پیشفرض تا زمانی که AppToaster ارتفاع واقعی هدر را اندازه بگیرد */
-  --nexora-toast-offset: 149px;
+  --techshop-toast-offset: 149px;
   /* زیر xs: حداکثر 400px (و clamp در صفحات باریکتر) */
-  --nexora-toast-width: min(400px, calc(100vw - 1.5rem));
+  --techshop-toast-width: min(400px, calc(100vw - 1.5rem));
   /* نامهای مستقل: Sonner متغیرهای --success-bg و ... را در تم تاریک
      بازنویسی میکند، پس نباید مستقیم از آنها استفاده کنیم */
-  --nexora-success-bg: var(--success-bg);
-  --nexora-info-bg: var(--info-bg);
-  --nexora-warning-bg: var(--warning-bg);
-  --nexora-error-bg: var(--error-bg);
+  --techshop-success-bg: var(--success-bg);
+  --techshop-info-bg: var(--info-bg);
+  --techshop-warning-bg: var(--warning-bg);
+  --techshop-error-bg: var(--error-bg);
 }
 
 /* از xs: حداقل 400px؛ در viewportهای باریکتر از 400 + حاشیه، جلوگیری از سرریز */
 @media (min-width: 30rem) {
   :root {
-    --nexora-toast-width: min(400px, calc(100vw - 2rem));
+    --techshop-toast-width: min(400px, calc(100vw - 2rem));
   }
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"] {
+.techshop-toast[data-sonner-toast][data-styled="true"] {
   padding: 9px 12px;
   gap: 8px;
   align-items: center;
   box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.35);
 }
 
-.dark .nexora-toast[data-sonner-toast][data-styled="true"] {
+.dark .techshop-toast[data-sonner-toast][data-styled="true"] {
   box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.7);
 }
 
-.nexora-toast[data-sonner-toast]:focus-visible {
+.techshop-toast[data-sonner-toast]:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"] [data-icon] {
+.techshop-toast[data-sonner-toast][data-styled="true"] [data-icon] {
   margin: 0;
   flex-shrink: 0;
   line-height: 0;
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"] [data-icon] svg {
+.techshop-toast[data-sonner-toast][data-styled="true"] [data-icon] svg {
   width: 18px;
   height: 18px;
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"] [data-content] {
+.techshop-toast[data-sonner-toast][data-styled="true"] [data-content] {
   gap: 0;
   min-width: 0;
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"] [data-title].nexora-toast-title {
+.techshop-toast[data-sonner-toast][data-styled="true"] [data-title].techshop-toast-title {
   min-width: 0;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -834,7 +834,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 /* دکمهٔ بستن در کنار محتوا، نه روی گوشهٔ کارت */
-.nexora-toast[data-sonner-toast][data-styled="true"] [data-close-button].nexora-toast-close {
+.techshop-toast[data-sonner-toast][data-styled="true"] [data-close-button].techshop-toast-close {
   position: static;
   transform: none;
   order: 10;
@@ -848,7 +848,7 @@ input[type="search"]::-webkit-search-cancel-button {
   border-radius: 0.5rem;
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"] [data-close-button].nexora-toast-close:hover {
+.techshop-toast[data-sonner-toast][data-styled="true"] [data-close-button].techshop-toast-close:hover {
   border-color: transparent;
   background: var(--surface-secondary);
   color: var(--foreground);
@@ -856,54 +856,54 @@ input[type="search"]::-webkit-search-cancel-button {
 
 /* از xs به بعد فقط اندازهها بزرگتر میشود */
 @media (min-width: 30rem) {
-  .nexora-toast[data-sonner-toast][data-styled="true"] {
+  .techshop-toast[data-sonner-toast][data-styled="true"] {
     padding: 11px 14px;
     gap: 10px;
   }
 
-  .nexora-toast[data-sonner-toast][data-styled="true"] [data-icon] svg {
+  .techshop-toast[data-sonner-toast][data-styled="true"] [data-icon] svg {
     width: 22px;
     height: 22px;
   }
 
-  .nexora-toast[data-sonner-toast][data-styled="true"] [data-title].nexora-toast-title {
+  .techshop-toast[data-sonner-toast][data-styled="true"] [data-title].techshop-toast-title {
     font-size: 0.9375rem;
   }
 
-  .nexora-toast[data-sonner-toast][data-styled="true"] [data-close-button].nexora-toast-close {
+  .techshop-toast[data-sonner-toast][data-styled="true"] [data-close-button].techshop-toast-close {
     width: 24px;
     height: 24px;
   }
 }
 
 /* پسزمینهٔ ملایم متناسب با نوع اعلان + نوار رنگی سمت شروع متن */
-.nexora-toast[data-sonner-toast][data-styled="true"][data-type="success"] {
-  --normal-bg: var(--nexora-success-bg);
+.techshop-toast[data-sonner-toast][data-styled="true"][data-type="success"] {
+  --normal-bg: var(--techshop-success-bg);
   --normal-border: color-mix(in srgb, var(--success) 30%, transparent);
   border-inline-start: 3px solid var(--success);
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"][data-type="default"],
-.nexora-toast[data-sonner-toast][data-styled="true"][data-type="normal"] {
+.techshop-toast[data-sonner-toast][data-styled="true"][data-type="default"],
+.techshop-toast[data-sonner-toast][data-styled="true"][data-type="normal"] {
   --normal-bg: var(--surface-secondary);
   --normal-border: color-mix(in srgb, var(--primary) 30%, transparent);
   border-inline-start: 3px solid var(--primary);
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"][data-type="info"] {
-  --normal-bg: var(--nexora-info-bg);
+.techshop-toast[data-sonner-toast][data-styled="true"][data-type="info"] {
+  --normal-bg: var(--techshop-info-bg);
   --normal-border: color-mix(in srgb, var(--info) 30%, transparent);
   border-inline-start: 3px solid var(--info);
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"][data-type="warning"] {
-  --normal-bg: var(--nexora-warning-bg);
+.techshop-toast[data-sonner-toast][data-styled="true"][data-type="warning"] {
+  --normal-bg: var(--techshop-warning-bg);
   --normal-border: color-mix(in srgb, var(--warning) 35%, transparent);
   border-inline-start: 3px solid var(--warning);
 }
 
-.nexora-toast[data-sonner-toast][data-styled="true"][data-type="error"] {
-  --normal-bg: var(--nexora-error-bg);
+.techshop-toast[data-sonner-toast][data-styled="true"][data-type="error"] {
+  --normal-bg: var(--techshop-error-bg);
   --normal-border: color-mix(in srgb, var(--error) 30%, transparent);
   border-inline-start: 3px solid var(--error);
 }

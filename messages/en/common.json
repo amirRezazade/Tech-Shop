@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Nexora",
+    "appName": "Tech Shop",
     "tagline": "Tech & lifestyle, all in one place",
     "search": "Search products...",
     "cart": "Cart",
@@ -75,7 +75,7 @@
     "deals": "Deals",
     "paymentMethods": "Payment Methods",
     "followUs": "Follow us",
-    "socialLabel": "Nexora on {platform}",
+    "socialLabel": "Tech Shop on {platform}",
     "backToTop": "Back to top",
     "paymentVisa": "Visa",
     "paymentMastercard": "Mastercard",

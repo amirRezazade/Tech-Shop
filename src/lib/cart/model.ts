@@ -9,7 +9,7 @@ import { isProductId } from "@/lib/catalog/ids";
  * هنگام نمایش از سرور خوانده می‌شوند تا قیمت دستکاری‌شده یا کهنه دیده نشود.
  */
 
-export const CART_STORAGE_KEY = "nexora.cart.v1";
+export const CART_STORAGE_KEY = "techshop.cart.v1";
 export const CART_VERSION = 1 as const;
 /** سقف تعداد اقلام متمایز — از کوئری سنگین و localStorage بادکرده جلوگیری می‌کند */
 export const MAX_CART_ITEMS = 50;

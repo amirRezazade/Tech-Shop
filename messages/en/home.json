@@ -1,14 +1,14 @@
 {
   "home": {
     "metadata": {
-      "title": "Nexora — Tech and lifestyle, all in one place",
+      "title": "Tech Shop — Tech and lifestyle, all in one place",
       "description": "Shop tech and lifestyle products online with authenticity guaranteed, great prices and fast delivery.",
-      "siteName": "Nexora"
+      "siteName": "Tech Shop"
     },
     "viewAllShort": "View all",
     "hero": {
-      "hiddenTitle": "Nexora — tech and lifestyle, all in one place",
-      "carouselLabel": "Featured at Nexora",
+      "hiddenTitle": "Tech Shop — tech and lifestyle, all in one place",
+      "carouselLabel": "Featured at Tech Shop",
       "slideLabel": "Slide {index} of {total}",
       "goToSlide": "Go to slide {index}",
       "badge": "Big deals this week"
@@ -102,7 +102,7 @@
     },
     "articles": {
       "title": "Articles",
-      "subtitle": "Guides and insights from the Nexora team.",
+      "subtitle": "Guides and insights from the Tech Shop team.",
       "viewAll": "View all articles",
       "articleLabel": "Article {index} of {total}",
       "carouselLabel": "Articles slider",

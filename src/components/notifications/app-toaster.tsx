@@ -28,7 +28,7 @@ export function AppToaster() {
   const t = useTranslations("notifications");
   const locale = useLocale();
   const { resolvedTheme } = useTheme();
-  const [offsetTop, setOffsetTop] = useState<string | number>("var(--nexora-toast-offset)");
+  const [offsetTop, setOffsetTop] = useState<string | number>("var(--techshop-toast-offset)");
   const [isXsUp, setIsXsUp] = useState(false);
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export function AppToaster() {
   }, []);
 
   const style = {
-    "--width": "var(--nexora-toast-width)",
+    "--width": "var(--techshop-toast-width)",
     "--border-radius": "0.75rem",
     "--normal-bg": "var(--surface)",
     "--normal-bg-hover": "var(--surface-secondary)",
@@ -89,7 +89,7 @@ export function AppToaster() {
 
   return (
     <Toaster
-      className="nexora-toaster"
+      className="techshop-toaster"
       theme={resolvedTheme ?? "system"}
       dir={locale === "fa" ? "rtl" : "ltr"}
       position={
@@ -111,9 +111,9 @@ export function AppToaster() {
       }}
       toastOptions={{
         classNames: {
-          toast: "nexora-toast",
-          title: "nexora-toast-title",
-          closeButton: "nexora-toast-close",
+          toast: "techshop-toast",
+          title: "techshop-toast-title",
+          closeButton: "techshop-toast-close",
         },
         closeButtonAriaLabel: t("dismiss"),
       }}

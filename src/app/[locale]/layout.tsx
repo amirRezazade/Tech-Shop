@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
@@ -20,15 +20,25 @@ import "../globals.css";
  * بدون تغییر کد و بدون ری‌استارت، از همان مسیر لود می‌شود.
  */
 
-export const metadata: Metadata = {
-  metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
-  title: {
-    default: "Nexora — تکنولوژی و لایف‌استایل",
-    template: "%s | Nexora",
-  },
-  description:
-    "خرید آنلاین محصولات تکنولوژی و لایف‌استایل با ضمانت اصالت، بهترین قیمت و ارسال سریع.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "common" });
+  const brand = t("appName");
+
+  return {
+    metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
+    title: {
+      default: `${brand} — ${t("tagline")}`,
+      template: `%s | ${brand}`,
+    },
+    description:
+      "خرید آنلاین محصولات تکنولوژی و لایف‌استایل با ضمانت اصالت، بهترین قیمت و ارسال سریع.",
+  };
+}
 
 /** به Next می‌گوید کدام localeها را pre-render کند */
 export function generateStaticParams() {

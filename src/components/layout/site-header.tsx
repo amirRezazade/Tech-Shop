@@ -17,7 +17,7 @@ import { LanguageSwitcher } from "./language-switcher";
 import { AnnouncementBar } from "./announcement-bar";
 
 /**
- * هدر Nexora — مینیمال و واکنش‌گرا؛ «یک نمونه» از هر بخش (سرچ و ناوبری).
+ * هدر تک شاپ — مینیمال و واکنش‌گرا؛ «یک نمونه» از هر بخش (سرچ و ناوبری).
  *
  *  لایه ۱: بنر ارسال رایگان (قابل بستن)
  *  لایه ۲ (ردیف اصلی):

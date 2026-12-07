@@ -1,14 +1,14 @@
 {
   "home": {
     "metadata": {
-      "title": "نکسورا — تکنولوژی و لایفاستایل، یکجا",
+      "title": "تک شاپ — تکنولوژی و لایفاستایل، یکجا",
       "description": "خرید آنلاین محصولات تکنولوژی و لایفاستایل با ضمانت اصالت، بهترین قیمت و ارسال سریع.",
-      "siteName": "نکسورا"
+      "siteName": "تک شاپ"
     },
     "viewAllShort": "مشاهده همه",
     "hero": {
-      "hiddenTitle": "نکسورا — تکنولوژی و لایف‌استایل، یک‌جا",
-      "carouselLabel": "پیشنهادهای ویژهٔ نکسورا",
+      "hiddenTitle": "تک شاپ — تکنولوژی و لایف‌استایل، یک‌جا",
+      "carouselLabel": "پیشنهادهای ویژهٔ تک شاپ",
       "slideLabel": "اسلاید {index, number} از {total, number}",
       "goToSlide": "رفتن به اسلاید {index, number}",
       "badge": "پیشنهادهای بزرگ این هفته"
@@ -102,7 +102,7 @@
     },
     "articles": {
       "title": "مقاله‌ها",
-      "subtitle": "راهنماها و نکات از تیم نکسورا.",
+      "subtitle": "راهنماها و نکات از تیم تک شاپ.",
       "viewAll": "مشاهده همه مقاله‌ها",
       "articleLabel": "مقاله {index, number} از {total, number}",
       "carouselLabel": "اسلایدر مقالهها",

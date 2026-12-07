@@ -6,7 +6,7 @@ import { isProductId } from "@/lib/catalog/ids";
  * این لیست به سبد گره نخورده؛ حذف از یکی روی دیگری اثر ندارد.
  */
 
-export const WISHLIST_STORAGE_KEY = "nexora.wishlist.v1";
+export const WISHLIST_STORAGE_KEY = "techshop.wishlist.v1";
 export const WISHLIST_VERSION = 1 as const;
 export const MAX_WISHLIST_ITEMS = 100;
 

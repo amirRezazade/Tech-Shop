@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Truck, X } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
 
-const DISMISS_KEY = "nexora:announcement:dismissed";
+const DISMISS_KEY = "techshop:announcement:dismissed";
 
 const subscribe = () => () => {};
 const mountedClient = () => true;

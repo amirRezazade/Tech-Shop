@@ -296,12 +296,12 @@ function SearchBoxController({
         onSubmit={onSubmit}
         className="search-box relative flex h-11 w-full items-center rounded-full border border-border bg-surface transition-[border-color,box-shadow] duration-150 focus-within:border-primary focus-within:shadow-[0_0_0_3px_var(--primary-soft)] sm:h-12"
       >
-        <label htmlFor="nexora-search" className="sr-only">
+        <label htmlFor="techshop-search" className="sr-only">
           {t("search")}
         </label>
         <input
           ref={inputRef}
-          id="nexora-search"
+          id="techshop-search"
           name="q"
           type="search"
           role="combobox"

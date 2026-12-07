@@ -133,7 +133,7 @@ export function FiltersPanel({ id, title, closeLabel, clearAllLabel, clearHref, 
         aria-labelledby={titleId}
         data-closing={closing || undefined}
         onAnimationEnd={(event) => {
-          if (closing && event.target === event.currentTarget && event.animationName.startsWith("nexora-drawer-out")) {
+          if (closing && event.target === event.currentTarget && event.animationName.startsWith("techshop-drawer-out")) {
             finishClose();
           }
         }}
