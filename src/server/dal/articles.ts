@@ -275,6 +275,7 @@ async function resolveCategoryNames(rows: ArticleRow[], locale: string): Promise
 async function loadHomeArticles(locale: string): Promise<HomeArticle[]> {
   "use cache";
   cacheTag("articles");
+  cacheTag("categories");
   cacheLife("content");
 
   const rows = await fetchPublishedArticleRows();
@@ -381,6 +382,7 @@ async function fetchArticleDetailRow(slug: string, locale: string): Promise<Arti
 async function loadArticleDetail(slug: string, locale: string): Promise<ArticleDetail | null> {
   "use cache";
   cacheTag("articles", `article:${slug}`);
+  cacheTag("categories");
   cacheLife("content");
 
   const row = await fetchArticleDetailRow(slug, locale);

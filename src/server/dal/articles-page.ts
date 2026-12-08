@@ -149,6 +149,7 @@ interface ArticleIndex {
 async function loadArticleIndex(locale: string): Promise<ArticleIndex> {
   "use cache";
   cacheTag("articles", "articles-page");
+  cacheTag("categories");
   cacheLife("minutes");
 
   const rows = await fetchArticleRows();
@@ -232,6 +233,7 @@ function sortArticles(articles: IndexedArticle[], sort: ArticleSort): IndexedArt
 async function loadArticlesPage(locale: string, filters: ArticleFilters, sort: ArticleSort, page: number): Promise<ArticlesPageData> {
   "use cache";
   cacheTag("articles", "articles-page");
+  cacheTag("categories");
   cacheLife("minutes");
 
   const index = await loadArticleIndex(locale);

@@ -336,7 +336,8 @@ async function loadCategoryHero(
   locale: string,
 ): Promise<{ category: CategoryHero; total: number } | null> {
   "use cache";
-  cacheTag("categories");
+  cacheTag("categories", `category:${slug}`);
+  cacheTag("products");
   cacheLife("storefront");
 
   const data = await callRpc(LEAF_RPC_PATH, {
@@ -371,7 +372,10 @@ export async function getCategoryPageHero(
 
 async function loadRootCategory(slug: string, locale: string): Promise<RootCategoryData | null> {
   "use cache";
-  cacheTag("categories");
+  cacheTag("categories", `category:${slug}`);
+  cacheTag("products");
+  cacheTag("brands");
+  cacheTag("articles");
   cacheLife("minutes");
 
   const data = await callRpc(ROOT_RPC_PATH, {
@@ -421,6 +425,7 @@ async function loadListing({
 }): Promise<CategoryPageData | null> {
   "use cache";
   cacheTag("category-page", `category:${slug}`);
+  cacheTag("products");
   cacheLife("minutes");
 
   const raw = await callRpc(LEAF_RPC_PATH, rpcBody({ slug, locale, params, pageSize }));
@@ -475,6 +480,7 @@ async function loadPriceRanges(
 ): Promise<{ ranges: CategoryPriceRange[]; total: number }> {
   "use cache";
   cacheTag("category-page", `category:${slug}`);
+  cacheTag("products");
   cacheLife("minutes");
 
   const raw = await callRpc(PRICE_RANGES_RPC_PATH, {

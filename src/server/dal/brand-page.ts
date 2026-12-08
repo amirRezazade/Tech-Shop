@@ -130,6 +130,7 @@ function normalizePriceRanges(ranges: z.infer<typeof priceRangeSchema>[] | null 
 async function loadBrandHero(slug: string, locale: string): Promise<{ brand: BrandHero; productCount: number } | null> {
   "use cache";
   cacheTag("brands", `brand:${slug}`);
+  cacheTag("products");
   cacheLife("storefront");
 
   const raw = await callRpc({
@@ -157,6 +158,7 @@ export async function getBrandHero(slug: string, locale: string): Promise<{ data
 async function loadBrandPage({ slug, locale, params, pageSize }: { slug: string; locale: string; params: BrandListingParams; pageSize: number }): Promise<BrandPageData | null> {
   "use cache";
   cacheTag("brand-page", `brand:${slug}`);
+  cacheTag("products");
   cacheLife("minutes");
 
   const raw = await callRpc({
