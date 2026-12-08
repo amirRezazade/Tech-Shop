@@ -92,8 +92,11 @@ export default async function ArticlePage({
               )
             )}
           </article>
-          <aside className="flex flex-col sm:flex-row items-stretch min-w-0 sm:items-start md:items-stretch md:flex-col gap-4 self-start md:sticky md:top-24">
-            <ArticleToc headings={headings} className="hidden md:inline-block" />
+          <aside className="flex flex-col sm:flex-row items-stretch min-w-0 sm:items-start md:items-stretch md:flex-col gap-4 md:self-stretch">
+            {/* فقط فهرست می‌چسبد؛ اگر کل ستون (اشتراک و محبوب‌ها) چسبان باشد، با متن‌های کوتاه فهرست هم از دید خارج می‌شود. */}
+            <div className="relative z-10 hidden md:sticky md:top-24 md:block">
+              <ArticleToc headings={headings} className="" />
+            </div>
             <ShareArticle title={article.title} />
             <PopularArticles articles={popular} locale={locale} />
           </aside>

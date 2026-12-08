@@ -26,7 +26,17 @@ export function ArticleToc({ headings , className }: { headings: ArticleHeading[
   useEffect(() => {
     if (headings.length === 0) return;
 
+    let frame = 0;
+
     const updateActive = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      // انتهای صفحه: کوتاه‌ترین بخش آخر هرگز به خط تشخیص نمی‌رسد.
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+        setActiveId(headings[headings.length - 1].id);
+        return;
+      }
+
       let current: string | null = null;
       for (const heading of headings) {
         const el = document.getElementById(heading.id);
@@ -35,12 +45,21 @@ export function ArticleToc({ headings , className }: { headings: ArticleHeading[
       setActiveId(current);
     };
 
+    // هر فریم اسکرول حداقل یک بار محاسبه؛ setState با مقدار یکسان ری‌رندر نمی‌سازد.
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(updateActive);
+    };
+
     updateActive();
-    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", updateActive);
+    window.addEventListener("hashchange", updateActive);
     return () => {
-      window.removeEventListener("scroll", updateActive);
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", updateActive);
+      window.removeEventListener("hashchange", updateActive);
     };
   }, [headings]);
 

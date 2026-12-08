@@ -27,7 +27,8 @@ export async function RelatedArticles({
   locale: string;
   dir: "rtl" | "ltr";
 }) {
-  if (articles.length === 0) return null;
+  // با یک یا دو مقالهٔ مرتبط، بخش انتهای صفحه ارزش نمایش ندارد؛ فقط از سه به بالا.
+  if (articles.length <= 2) return null;
 
   const t = await getTranslations("article");
   const viewAllHref = categorySlug ? `/blog?categories=${encodeURIComponent(categorySlug)}` : "/blog";
