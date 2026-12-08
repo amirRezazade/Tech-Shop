@@ -44,13 +44,23 @@ export async function RootCategorySections({ subcategories, bestsellers, newest,
       {subcategories.length > 0 && (
         <section aria-labelledby="root-subcategories-title">
           <CategorySectionHeader id="root-subcategories-title" title={t("subcategoriesTitle")} subtitle={t("subcategoriesSubtitle")} />
-          <ul className="grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-start gap-2  ">
-            {subcategories.map((subcategory) => (
-              <li key={subcategory.slug} className="max-w-55">
-                <CategoryCard name={subcategory.name} href={`/category/${encodeURIComponent(subcategory.slug)}`} imageUrl={buildCategoryPageImageUrl("categories", subcategory.image_path)} tagline={subcategory.tagline} productCountLabel={countT("productCount", { count: subcategory.product_count })} />
-              </li>
-            ))}
-          </ul>
+       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,170px),1fr))] gap-3 justify-items-center sm:grid-cols-[repeat(auto-fill,minmax(min(100%,180px),1fr))] lg:grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))] lg:gap-4">
+  {subcategories.map((subcategory) => (
+    <li key={subcategory.slug} className="w-full max-w-[220px] xs:max-w-[230px]">
+      <CategoryCard
+        name={subcategory.name}
+        href={`/category/${encodeURIComponent(subcategory.slug)}`}
+        imageUrl={buildCategoryPageImageUrl(
+          "categories",
+          subcategory.image_path
+        )}
+        tagline={subcategory.tagline}
+        productCountLabel={countT("productCount", {
+          count: subcategory.product_count,
+        })}/>
+    </li>
+  ))}
+</ul>
         </section>
       )}
 

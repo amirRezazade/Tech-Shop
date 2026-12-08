@@ -31,9 +31,9 @@ export async function FeaturedCategoriesSection({ tree, counts, dir, locale }: {
       <div className="mx-auto max-w-[90rem] px-3 pb-12 xs:px-4 sm:px-6 sm:pb-16">
         <CategorySectionHeader id="featured-categories-title" title={t("title")} subtitle={t("subtitle")} />
 
-        <ul className="grid grid-cols-2 items-start gap-3 xs:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,170px),1fr))] justify-items-center gap-3 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,180px),1fr))] lg:grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))] lg:gap-4">
           {featured.map(({ entry, count }) => (
-            <li key={entry.id}>
+            <li key={entry.id} className="w-full max-w-[220px] xs:max-w-[230px]">
               <CategoryCard name={categoryName(entry, locale)} href={categoryHref(entry.slug)} imageUrl={buildCategoryImageUrl(env.NEXT_PUBLIC_SUPABASE_URL, entry.image_path)} productCountLabel={cardsT("productCount", { count })} />
             </li>
           ))}
