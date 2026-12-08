@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import NextTopLoader from "nextjs-toploader";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
@@ -80,6 +81,14 @@ export default async function LocaleLayout({
           isRtl ? "font-fa" : "font-sans"
         }`}
       >
+        <NextTopLoader
+          color="#ff7a00"
+          height={3}
+          showSpinner={false}
+          crawlSpeed={200}
+          speed={200}
+          shadow="0 0 10px #ff7a00, 0 0 5px #ff7a00"
+        />
         <ThemeProvider>
           <NextIntlClientProvider>
             <AppToaster />
